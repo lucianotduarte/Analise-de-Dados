@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM individuo WHERE COD_DR IN ("0611045")  

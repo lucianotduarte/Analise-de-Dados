@@ -1,0 +1,300 @@
+<questionnaire version="1.4.6" name="listagem" description="Questionário Agregado Familiar - Listagem" start="100">
+	<dictionary section="LI">
+
+		<!-- **************************************************** -->
+		<!-- SECAO IV : LISTAGEM DOS MEMBROS DO AGREGADO FAMILIAR -->
+		<!-- **************************************************** -->
+
+		<!-- Liste todas as pessoas que residem habitualmente no agregado e todas as visitas que ali passaram, indicando o primeiro nome e o último apelido, o sexo, a sua situação na residência e a relação de parentesco: -->
+		<var id="INA000"   type="N" question="LI-00"  description="id do individuo" 																						size="26" order="1"/>
+		<var id="IND0010"  type="N" question="LI-01"  description="N. de ordem - Listagem das pessoas no aloj. familiar" 													size="4" order="2"/>
+		<var id="IND0020"  type="A" question="LI-02"  description="Nome - Listagem das pessoas no aloj. familiar" 															size="40" order="3"/>
+		<var id="IND0021"  type="A" question="LI-02"  description="Apelido - Listagem das pessoas no aloj. familiar" 														size="40" order="4"/>
+		<var id="IND0022"  type="A" question="LI-02"  description="Nome e Apelido - Listagem das pessoas no aloj. familiar" 												size="80" order="4"/>
+
+		<var id="IND0030"  type="N" question="LI-03"  description="Sexo do individuo no aloj. familiar" 																	size="1" order="5"/>
+		
+		<var id="IND0040"  type="N" question="LI-04"  description="(NOME) vive habitualmente aqui há pelo menos 6 meses ou pretende viver aqui por mais de 6 meses " 		size="1" order="6"/>
+		<var id="IND0050"  type="N" question="LI-05"  description="(NOME) passou a noite precedente neste alojamento?" 														size="1" order="7"/>
+		<!--var id="IND0050"  type="N" question="LI-04"  description="Situacao na residencia no aloj. familiar" 															size="1" order="8"/-->
+		
+		<var id="IND0060"  type="N" question="LI-06"  description="Qual a relação de parentesco ou de convivência de (nome) com o chefe do agregado?" 						size="2" order="9"/>
+		<var id="IND0060A" type="A" question="LI-06"  description="Outro - Qual a relação de parentesco ou de convivência de (nome) com o chefe do agregado?" 				size="40" order="10"/>
+		
+		<var id="NOME_INDIVIDUO"  				type="A" question="LI-10" description="nome ou apelido do individuo" 														size="80" order="20"/>
+		<var id="SEXO_INDIVIDUO"  				type="N" question="LI-11" description="sexo do individuo no particular ou no coletivo" 										size="1"  order="21"/>
+		<var id="VISITA"  						type="N" question="LI-12" description="visita" 																				size="1"  order="22"/>
+		
+		<var id="EH_TODOS_SEM_CAF_SEM_CONJ"  	type="N" question="LI-13" description="Para todos os residentes com exceção do CAF e Conjugue" 								size="3"  order="23"/>
+		<var id="EH_CAF"  						type="N" question="LI-13" description="Tem CAF" 																			size="3"  order="24"/>
+		<var id="EH_HOMEM_RESIDENTE_MAIOR_12_OU_SI"  	type="N" question="LI-14" description="É homem residente e maior que 12 anos ou sem idade definida" 				size="3"  order="25"/>
+		<var id="EH_MULHER_RESIDENTE_MAIOR_12_OU_SI"  	type="N" question="LI-14" description="É mulher residente e maior que 12 anos ou sem idade definida" 				size="3"  order="26"/>
+					
+		<var id="OBSERVACAO"  	type="A"	size="1000" order="20"/>
+		
+	</dictionary>
+
+	<!-- **************************************************** -->
+	<block color="#7E7E7E" qcolor="#DBD7D7" label="2" id="100" title="Questionário do Agregado Familiar - LISTAGEM" start="100.2">
+	
+		<!-- **************************************************** -->
+		<!-- SERÁ INICIADO PELA QUESTIONARIO AGREGRADO FAMILIAR   -->
+		<!-- **************************************************** -->
+		
+		<question label="LI-02" id="100.2" title="Liste todas as pessoas que residem habitualmente no agregado e todas as visitas que ali passaram, indicando o primeiro nome e o último apelido, o sexo, a sua situação na residência e a relação de parentesco:" next="100.2b">
+
+			<event type="start">
+				
+				<!-- PARA AS NOVAS CRIICAS, TER ESTES CONTROLES INTERNOS NO APP -->
+				<do action="get_occurrences_indiv" target="[TEMP_NUM_OCCUR_INDIV_RESP]" 	value="1"  variable="IND0060" prefix="[TEMP_AFA000]"/>
+				<!--
+				<do action="get_occurrences_indiv" target="[TEMP_NUM_OCCUR_INDIV_PAI]"      value="7"  variable="IND0060" prefix="[TEMP_AFA000]"/>
+                <do action="get_occurrences_indiv" target="[TEMP_NUM_OCCUR_INDIV_MAE]"      value="8"  variable="IND0060" prefix="[TEMP_AFA000]"/>
+				-->
+			</event>
+
+			<qitem id="100.2.1" type="text" label="LI-02.1" title="Número de ordem (preenchimento automático)"/>
+			<qitem id="100.2.2" type="input" var="IND0010" readonly="true"/>
+		<!--/question>			
+		<question label="LI-02" id="100.2a" title="Liste todas as pessoas que residem habitualmente no agregado e todas as visitas que ali passaram, indicando o primeiro nome e o último apelido, o sexo, a sua situação na residência e a relação de parentesco:" next="100.2b"> -->
+			<qitem id="100.2.3" type="text" label="LI-02.2" title="Nome"/>
+			<qitem id="100.2.4" type="input" var="IND0020"/>
+			
+			<qitem id="100.2.5" type="text" label="LI-02.3" title="Apelido"/>
+			<qitem id="100.2.6" type="input" var="IND0021" optional="true"/>
+			
+			<event type="next">
+				<do action="disable_dialog_no_response" />
+
+				<do action="set" target="[TEMP_ESPACO]" value=" "/>
+				<do action="concat" target="[IND0022]" value="[IND0020],[TEMP_ESPACO],[IND0021]"/>
+
+				<do action="setnext" value="100.2b"/>
+				<do action="set" target="[NOME_INDIVIDUO]" value="[IND0022]"/>
+				
+				<if expression="([IND0020] eq '') and ([IND0021] eq '')">
+					<true>
+						<do action="setnext" value="100.2a"/>
+						<dialog type="message" text="Nome ou apelido da pessoa é obrigatório"/>
+					</true>
+				</if>					
+			</event>
+		</question>
+	
+	  	<question label="LI-03" id="100.2b" title="Liste todas as pessoas que residem habitualmente no agregado e todas as visitas que ali passaram, indicando o primeiro nome e o último apelido, o sexo, a sua situação na residência e a relação de parentesco:" var="IND0030" next="100.2c">
+			<qitem id="100.2.10"  type="text"   label="LI-03" title="Sexo"/>
+			<qitem id="100.2.11"  type="radio" label="1" title="Masculino"  			value="1"/>
+			<qitem id="100.2.12"  type="radio" label="2" title="Feminino"  				value="2"/>
+		
+			<event type="next">
+				<do action="disable_dialog_no_response" />
+				<do action="setnext" value="100.2c"/>
+				<if expression="[IND0030] eq ''">
+					<true>
+						<do action="setnext" value="100.2b"/>
+						<dialog type="message" text="O sexo da pessoa é obrigatório"/>
+					</true>
+				</if>				
+			</event>
+		</question>
+		
+		<question label="LI-04" id="100.2c" title="Liste todas as pessoas que residem habitualmente no agregado e todas as visitas que ali passaram, indicando o primeiro nome e o último apelido, o sexo, a sua situação na residência e a relação de parentesco:" var="IND0040" next="100.2d">
+			<qitem id="100.2.13"  type="text"   label="LI-04" title=" [NOME_INDIVIDUO] vive habitualmente aqui há pelo menos 6 meses ou pretende viver aqui por mais de 6 meses?"/>
+			<qitem id="100.2.14"  type="radio" label="1" title="Sim"  			value="1"/>
+			<qitem id="100.2.15"  type="radio" label="2" title="Não"  			value="2"/>
+			
+			<instruction text="RESIDENTE -> Se LI-04 = SIM"/>		
+		</question>
+		
+		<question label="LI-05" id="100.2d" title="Liste todas as pessoas que residem habitualmente no agregado e todas as visitas que ali passaram, indicando o primeiro nome e o último apelido, o sexo, a sua situação na residência e a relação de parentesco:" var="IND0050" next="100.2e">
+			<qitem id="100.2.16"  type="text"   label="LI-05" title=" [NOME_INDIVIDUO] passou a noite precedente neste alojamento?"/>
+			<qitem id="100.2.17"  type="radio" label="1" title="Sim"  			value="1"/>
+			<qitem id="100.2.18"  type="radio" label="2" title="Não"  			value="2"/>
+			
+			<instruction text="RESIDENTE PRESENTE -> Se LI-04 = SIM e LI-05 = SIM"/>
+			<instruction text="RESIDENTE AUSENTE -> Se LI-04 = SIM E LI-05 = NÃO"/>
+			<instruction text="VISITANTE -> Se LI-04 = NÃO E LI-05 = SIM"/>
+			<instruction text="Se LI-04 = NÃO e LI-05 = NÃO -> Fim do questionário"/>
+		
+			<event type="next">
+				<do action="disable_dialog_no_response" />				
+				<do action="set" target="[VISITA]" value="0"/>
+				<do action="setnext" value="100.2e"/>
+						
+				<if expression="([IND0040] n.eq 2) and ([IND0050] n.eq 2)">
+					<true>
+						<do action="setnext" value=""/>						
+					</true>
+				</if>
+				
+				<!-- VISITANTE -->
+				<if expression="([IND0040] n.eq 2) and ([IND0050] n.eq 1)">
+					<true>
+						<do action="set" target="[VISITA]" value="1"/>						
+					</true>
+					<false>
+						<do action="setoptional" target="100.2.21" value="false"/>
+						<do action="setoptional" target="100.2.22" value="false"/>
+						<do action="show" target="100.2.21"/>
+						<do action="show" target="100.2.22"/>
+						
+						<!-- Controle para os filtros da IN-40 e IN-41 -->
+						<if expression="([IDADE_INDIVIDUO_EM_ANOS] n.gte 12) or ([IDADE_INDIVIDUO_EM_ANOS] eq '')">
+							<true>
+								<if expression="[IND0030] n.eq 1">
+									<true>
+										<do action="set" target="[EH_HOMEM_RESIDENTE_MAIOR_12_OU_SI]" value="1"></do>					
+									</true>
+								</if>
+								
+								<if expression="[IND0030] n.eq 2">
+									<true>
+										<do action="set" target="[EH_MULHER_RESIDENTE_MAIOR_12_OU_SI]" value="1"></do>					
+									</true>
+								</if>								
+							</true>
+						</if>											
+					</false>
+				</if>			
+			</event>		
+		</question>	
+		
+			
+		<question label="LI-06" id="100.2e" title="Liste todas as pessoas que residem habitualmente no agregado e todas as visitas que ali passaram, indicando o primeiro nome e o último apelido, o sexo, a sua situação na residência e a relação de parentesco:" var="IND0060" next="">
+			<qitem id="100.2.20" type="text" label="LI-06" title="Qual a relação de parentesco ou de convivência de [NOME_INDIVIDUO] com o chefe do agregado?"/>
+			<qitem id="100.2.21" type="radio" label="01" title="Chefe do agregado"						    value="1" visible="no" optional="true"/>
+			<qitem id="100.2.22" type="radio" label="02" title="Cônjuge/parceiro"							value="2" visible="no" optional="true"/>
+			<qitem id="100.2.23" type="radio" label="03" title="Filho/filha"								value="3"/>
+			<qitem id="100.2.24" type="radio" label="04" title="Genro/nora"									value="4"/>
+			<qitem id="100.2.25" type="radio" label="05" title="Neto(a) ou bisneto(a)"						value="5"/>
+			<qitem id="100.2.26" type="radio" label="06" title="Mãe /pai / Madrasta / Padrasto"				value="6"/>
+			<qitem id="100.2.27" type="radio" label="07" title="Sogro/sogra"								value="7"/>
+			<qitem id="100.2.28" type="radio" label="08" title="Irmão / irmã"								value="8"/>
+			<qitem id="100.2.29" type="radio" label="09" title="Cunhado /cunhada"							value="9"/>
+			<qitem id="100.2.30" type="radio" label="10" title="Tio / tia"									value="10"/>
+			<qitem id="100.2.31" type="radio" label="11" title="Sobrinho / sobrinha"						value="11"/>
+			<qitem id="100.2.32" type="radio" label="12" title="Primo/prima"								value="12"/>
+			<qitem id="100.2.33" type="radio" label="13" title="Outro parente"							    value="13"/>
+			<qitem id="100.2.34" type="radio" label="14" title="Criança (adotada)/confiada/enteado(a)"		value="14"/>
+			<qitem id="100.2.35" type="radio" label="15" title="Doméstica (vive no agregado)"				value="15"/>
+			<qitem id="100.2.36" type="radio" label="16" title="Sem laço de parentesco"						value="16"/>
+			<qitem id="100.2.37" type="radio" label="17" title="Avô/Avó"									value="17"/>
+			<qitem id="100.2.96" type="radio" label="96" title="Outro (Especifique)"						value="96">
+				<event type="select">
+					<do action="show" target="100.2.97"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="100.2.97"/>
+				</event>			
+			</qitem>
+			<qitem id="100.2.97"  type="input" var="IND0060A" visible="no" optional="true"/>
+			<!--qitem id="100.2.98" type="radio" label="98" title="Não sabe"									value="98"/-->
+					
+			<event type="next">
+
+				<do action="disable_dialog_no_response" />
+				<do action="setnext" value=""/>
+				<do action="setoptional" target="100.2.97" value="true"/>
+				<if expression="[IND0060] eq ''">
+					<true>
+						<do action="setnext" value="100.2e"/>
+						<dialog type="message" text="A relação com o chefe do agregado familiar (CAF) deve estar preenchida"/>
+					</true>
+				</if>
+
+				<if expression="([VISITA] n.eq 0) and (([TEMP_NUM_OCCUR_INDIV_RESP] n.eq 0) and ([IND0060] n.ne 1))">
+					<true>
+						<do action="setnext" value="100.2e"/>
+						<do action="set" target="IND0060" value=""/>
+						<do action="refresh"/>
+						<dialog type="message" text="A primeira pessoa da relação de parentesco deve ser o chefe do agregado familiar (CAF). Por favor verifique."/>
+					</true>
+				</if>	
+				
+				<if expression="([TEMP_NUM_OCCUR_INDIV_RESP] n.eq 1) and ([IND0060] n.eq 1)">
+					<true>
+						<do action="setnext" value="100.2e"/>
+						<do action="set" target="IND0060" value=""/>
+						<do action="refresh"/>
+						<dialog type="message" text="Deve haver somente um chefe do agregado familiar (CAF). Por favor verifique."/>
+					</true>
+				</if>	
+				
+				<if expression="([VISITA] n.eq 1) and ([IND0060] n.eq 1)">
+					<true>
+						<do action="setnext" value="100.2e"/>
+						<dialog type="message" text="O chefe do agregado familiar (CAF) não pode ser visita"/>
+					</true>
+				</if>
+				
+				<if expression="([VISITA] n.eq 1) and ([IND0060] n.eq 2)">
+					<true>
+						<do action="setnext" value="100.2e"/>
+						<dialog type="message" text="O conjugue não pode ser visita"/>
+					</true>
+				</if>
+				
+				<!-- Critica 2025 - Controle de Coerencia do INE -->
+                <!--if expression="([TEMP_NUM_OCCUR_INDIV_PAI] n.eq 1) and ([IND0060] n.eq 6)">
+                    <true>
+                        <do action="setnext" value="100.2c"/>
+                        <do action="set" target="IND0060" value=""/>
+                        <do action="refresh"/>
+                        <dialog type="message" text="Só é admitido um único pai"/>
+                    </true>
+                </if-->
+                
+                <!-- Critica 2025 - Controle de Coerencia do INE -->
+                <!--if expression="([TEMP_NUM_OCCUR_INDIV_MAE] n.eq 1) and ([IND0060] n.eq 6)">
+                    <true>
+                        <do action="setnext" value="100.2c"/>
+                        <do action="set" target="IND0060" value=""/>
+                        <do action="refresh"/>
+                        <dialog type="message" text="Só é admitida uma única mãe"/>
+                    </true>
+                </if-->				
+				
+				<!--if expression="([IND0030] n.eq 1) and ([IND0060] n.eq 8)">
+					<true>
+						<do action="setnext" value="100.2c"/>
+						<dialog type="message" text="Mãe não pode ser do sexo masculino"/>
+					</true>
+				</if-->
+				
+				<!--
+				<if expression="([IND0030] n.eq 2) and ([IND0060] n.eq 7)">
+					<true>
+						<do action="setnext" value="100.2d"/>
+						<dialog type="message" text="Pai não pode ser do sexo feminino"/>
+					</true>
+				</if> -->
+				
+				<!--
+				<if expression="([VISITA] n.eq 1) and ([IND0060] ne '')">
+					<true>
+						<do action="setnext" value="100.2e"/>
+						<dialog type="message" text="Visita não pode preencher relação de parentesco com reponsável do agregado"/>
+					</true>
+				</if> -->
+				
+				<if expression="([IND0060] n.eq 96) and ([IND0060A] eq '')">
+					<true>
+						<do action="setnext" value="100.2e"/>
+						<do action="setoptional" target="100.2.97" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>						
+						<do action="setoptional" target="100.2.97" value="true"/>
+					</false>
+				</if>
+
+				<if expression="([IND0060] n.ne 1) AND ([IND0060] n.ne 2)">						
+					<true>
+						<do action="set" target="[EH_TODOS_SEM_CAF_SEM_CONJ]" value="1"/>
+					</true>
+				</if>				
+			</event>
+		</question>
+	</block>
+
+</questionnaire>

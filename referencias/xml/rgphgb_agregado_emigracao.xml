@@ -1,0 +1,291 @@
+<questionnaire version="1.4.3" name="emigracao" description="Questionário Agregado Familiar - Emigração" start="2">
+	<dictionary section="EM">
+
+		<!-- **************************************************** -->
+		<!-- SECAO II : EMIGRACAO -->
+		<!-- **************************************************** -->
+		<!-- IDENTIFICACAO GERAL -->
+		<var id="COD_REGIAO" 		type="A"  	question="ID-02" 	description="Código da Região" 								size="2" 	order="1"/>
+		<var id="COD_SETOR" 		type="A"  	question="ID-03" 	description="Código do Setor" 								size="3" 	order="1"/>
+		<var id="MILIEU" 			type="A"  	question="ID-04" 	description="Milieu" 										size="1" 	order="1"/>
+		<var id="COD_DR" 			type="A"  	question="ID-05" 	description="Código do DR" 									size="7" 	order="1"/>
+		<var id="TYPE" 				type="A"  	question="ID-06" 	description="Type BTE" 										size="1" 	order="1"/>
+		<var id="COD_LOC" 			type="A"  	question="ID-07" 	description="Código da Localidade" 							size="11" 	order="1"/>
+
+		<!-- PARA CADA PESSOA (LOOP) -->
+		<var id="EMA000"  type="N" question="EM-00" description="id do individuo" 																																	size="26" order="1"/>
+		<var id="EMA001"  type="A" question="EM-01" description="Nome e apelido" 																																	size="50" order="1"/>
+		<var id="EMA002"  type="N" question="EM-02" description="Qual é o sexo (NOME)?" 																															size="1" order="2"/>
+		<var id="EMA003"  type="N" question="EM-03" description="Qual era a idade de (NOME) na altura da partida?" 																									size="2" order="3"/>
+		<var id="EMA004"  type="N" question="EM-04" description="Informe o Mês de partida" 																															size="2" order="4"/>
+		<var id="EMA004A" type="N" question="EM-04" description="Informe o Ano de partida" 																															size="4" order="5"/>
+		<var id="EMA005"  type="A" question="EM-05" description="Qual é o pais de destino de (NOME) na altura da partida?" 																							size="3" order="6"/>
+		<var id="EMA006"  type="A" question="EM-06" description="Qual é o pais de residência atual de (NOME)?" 																										size="3" order="7"/>
+		<var id="EMA007"  type="N" question="EM-07" description="Qual era o nível de instrução (NOME) na altura da partida?" 																						size="1" order="8"/>
+		<var id="EMA008"  type="N" question="EM-08" description="Qual é o motivo principal da partida de (NOME)?" 																									size="1" order="9"/>
+		<var id="EMA008A" type="A" question="EM-08" description="Outros a especificar -  Qual é o motivo principal da partida?"  	    																			size="50" order="10"/>
+		<var id="EMA009"  type="N" question="EM-09" description="Nos ultimos 12 meses (Setembro de 2024 a Agosto de 2025),um membro do seu agregado familiar recebeu do estrangeiro, uma remessa em dinheiro?" 		size="1" order="11"/>
+		<var id="EMA010"  type="N" question="EM-10" description="Nos ultimos 12 meses (Setembro de 2024 a Agosto de 2025),um membro do seu agregado familiar enviou ao estrangeiro, uma remessa em dinheiro?" 		size="1" order="12"/>
+
+		<var id="INFO_ITEM" 	type="A" 	size="40" order="13"/>
+		<var id="OBSERVACAO"  	type="A"	size="1000" order="20"/>
+		
+		
+	</dictionary>
+
+	<!-- **************************************************** -->
+	<block label="4" id="2" title="Questionário do Agregado Familiar - EMIGRAÇÃO INTERNACIONAL" start="2.1">
+	
+		<!-- **************************************************** -->
+		<!-- SERÁ INICIADO PELA QUESTIONARIO AGREGRADO FAMILIAR   -->
+		<!-- **************************************************** -->
+		
+			<!-- VARIAVEIS TEMP PARA CONTROLAR A DATA DE REFERÊNCIA -->
+			<event type="start">
+				<do action="set" target="[TEMP_DATA_REF_EXTENSO]" value="(01 de Junho de 2025 a 31 de Maio de 2026)"></do>
+				<do action="set" target="[TEMP_DATA_REF_EXTENSO_5_ANOS]" value="(01 de Junho de 2021 a 31 de Maio de 2026)"></do>
+			</event>		
+		
+		<question label="EM-01" id="2.1" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" next="2.2">
+			<qitem id="2.1.1" type="text" title="Nome e Apelido"/>
+			<qitem id="2.1.2" type="input" var="EMA001"/>
+			
+			<event type="next">
+				<do action="disable_dialog_no_response" />
+				<do action="setnext" value="2.2"/>
+				<if expression="[EMA001] eq ''">
+					<true>
+						<do action="setnext" value="2.1"/>
+						<dialog type="message" text="Nome da pessoa é obrigatório"/>
+					</true>
+				</if>
+			</event>			
+		</question>
+		
+		<question label="EM-02" id="2.2" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" var="EMA002" next="2.3">
+			<qitem id="2.2.1" type="text" title="Qual é o sexo de [EMA001] ?"/>
+			<qitem id="2.2.2" type="radio" label="1" title="Masculino" 	value="1"/>
+			<qitem id="2.2.3" type="radio" label="2" title="Feminino" 	value="2"/>
+			
+			<event type="next">
+				<do action="disable_dialog_no_response" />
+				<do action="setnext" value="2.3"/>				
+				<if expression="[EMA002] eq ''">
+					<true>
+						<do action="setnext" value="2.2"/>
+						<dialog type="message" text="Sexo de cada emigrante é obrigatório"/>
+					</true>
+				</if>
+			</event>
+		</question>
+		
+		<question label="EM-03" id="2.3" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" next="2.4">
+			<qitem id="2.3.1" type="text"   title="Qual era a idade de [EMA001] na altura da partida?"/>
+			<qitem id="2.3.2" type="input"  var="EMA003"/>
+			
+			<event type="next">				
+				<do action="setnext" value="2.4"/>
+				<if expression="[EMA003] eq ''">
+					<true>
+						<do action="setnext" value="2.3"/>
+						<dialog type="message" text="Idade do emigrante não declarado"/>
+					</true>
+				</if>
+			</event>
+		</question>			
+		
+		<question label="EM-04" id="2.4" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" next="2.5">
+			<qitem id="2.4.1" type="text" title="Qual era o mês da partida de [EMA001] ?"/>
+			<qitem id="2.4.2" type="input" var="EMA004" optional="true"/>
+			
+			<qitem id="2.4.3" type="text" title="Qual era o ano da partida de [EMA001] ?"/>
+			<qitem id="2.4.4" type="combo" var="EMA004A" optional="true">
+				<!--combooption value="2020" label="2020"/-->
+				<combooption value="2021" label="2021"/>
+				<combooption value="2022" label="2022"/>
+				<combooption value="2023" label="2023"/>
+				<combooption value="2024" label="2024"/>
+				<combooption value="2025" label="2025"/>
+				<combooption value="2026" label="2026"/>
+			</qitem>
+			
+			<event type="next">
+				<do action="disable_dialog_no_response" />
+				<do action="setnext" value="2.5"/>		
+
+				<!-- MM e AA não são obrigatórias, o informante nao souber pode ficar em branco -->
+				<if expression="([EMA004] eq '') and ([EMA004A] eq '')">
+					<true>						
+						<dialog type="yes_no" text="Confirma que NÃO EXISTE Mês e Ano da partida?">
+							<yes>
+								<dialog type="message" text="Não foi informado o Mês e Ano da partida"/>								
+								<do action="setnext" value="2.5"/>
+							</yes>
+						</dialog>						
+					</true>
+				</if>
+				
+				<!-- MES -->
+				<if expression="([EMA004] n.eq 0) or ([EMA004] n.gt 12)">
+					<true>
+						<do action="setnext" value="2.4"/>
+						<dialog type="message" text="Mês invalido! Preencha corretamente o mês de 01 a 12."/>
+					</true>					
+				</if>
+				
+				<!-- INE: Retirada a critica em 21Nov/25 -->
+				<!-- MES -->
+				<!--
+				<if expression="[EMA004] eq ''">
+					<true>
+						<do action="setnext" value="2.4"/>
+						<dialog type="message" text="Mês da partida do emigrante é obrigatório"/>
+					</true>
+				</if> -->		
+				
+				
+				<!-- INE: Retirada a critica em 21Nov/25 -->
+				<!-- ANO -->
+				<!--if expression="[EMA004A] eq ''">
+					<true>
+						<do action="setnext" value="2.4"/>
+						<dialog type="message" text="Ano da partida do emigrante é obrigatório"/>
+					</true>
+				</if> -->
+				
+				<!-- INE: Alteração na critica em 21Nov/25 -->
+				<!-- if expression="(([EMA004] n.gte 9) and ([EMA004] n.lte 12)) and ([EMA004A] n.eq 2025)" -->
+				<if expression="([EMA004] n.gt 5) and ([EMA004A] n.eq 2026)">
+					<true>
+						<dialog type="yes_no" text="Mês de partida não pode ser posterior ao período de referência. Confirmar as informações?">
+							<yes>
+								<do action="setnext" value="2.4"/>
+								<dialog type="message" text="Mês de partida não pode ser posterior ao período de referência."/>
+							</yes>
+						</dialog>
+					</true>
+				</if>
+				
+				<!-- INE: Retirada a critica em 21Nov/25 -->
+				<!--
+				<if expression="[EMA004A] n.lt 2021">
+					<true>
+						<do action="setnext" value="2.4"/>
+						<dialog type="message" text="Ano de partida fora do período de referência"/>
+					</true>
+				</if> -->
+				
+				<!-- INE: Retirada a critica em 21Nov/25 -->
+				<!--
+				<if expression="([EMA004A] n.eq 2020) and ([EMA004] n.lt 9)">
+					<true>
+						<do action="setnext" value="2.4"/>
+						<dialog type="message" text="Mês de partida não pode ser anterior ao período de referência."/>
+					</true>
+				</if> -->				
+			</event>
+		</question>
+		
+		<question label="EM-05" id="2.5" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" next="2.6">
+			<qitem id="2.5.1" type="text" title="Qual é o pais de destino de [EMA001] na altura da partida?"/>
+			<qitem id="2.5.2" type="spinnersearch" var="EMA005" file="paises"/>
+			
+			<event type="next">
+				<do action="setnext" value="2.6"/>
+				<if expression="[EMA005] eq ''">
+					<true>
+						<do action="setnext" value="2.5"/>
+						<dialog type="message" text="País de destino não declarado"/>
+					</true>
+				</if>
+			</event>
+		</question>
+		
+		<question label="EM-06" id="2.6" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" next="2.7">
+			<qitem id="2.6.1" type="text" title="Qual é o pais de residência atual de [EMA001] ?"/>
+			<qitem id="2.6.2" type="spinnersearch" var="EMA006" file="paises"/>
+			
+			<event type="next">
+				<do action="setnext" value="2.7"/>
+				<if expression="[EMA006] eq ''">
+					<true>
+						<do action="setnext" value="2.6"/>
+						<dialog type="message" text="País de residência atual não declarado"/>
+					</true>
+				</if>
+			</event>
+		</question>	
+		
+		<question label="EM-07" id="2.7" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" var="EMA007" next="2.8">
+			<qitem id="2.7.0" type="text"  label="EM-07.1" title="Qual era o nível de instrução de [EMA001] na altura da partida?"/>
+			<qitem id="2.7.1" type="radio" label="1" title="Sem instrução"     		value="1"/>
+			<qitem id="2.7.2" type="radio" label="2" title="Primário"       			value="2"/>
+			<qitem id="2.7.3" type="radio" label="3" title="Técnico profissional"     	value="3"/>
+			<qitem id="2.7.4" type="radio" label="4" title="Secundário" 				value="4"/>
+			<qitem id="2.7.5" type="radio" label="5" title="Médio"    					value="5"/>
+			<qitem id="2.7.6" type="radio" label="6" title="Superior"    				value="6"/>
+			<qitem id="2.7.8" type="radio" label="8" title="Não sabe"    				value="8"/>
+		</question>			
+		
+		<question label="EM-08" id="2.8" title="Para cada pessoa que emigrou nos últimos cinco anos [TEMP_DATA_REF_EXTENSO_5_ANOS] , indique:" var="EMA008" next="2.9">
+			<qitem id="2.8.0"  type="text"  label="EM-08.1" title="Qual é o motivo principal da partida de [EMA001] ?"/>
+			<qitem id="2.8.1"  type="radio" label="1" title="Procura de trabalho"  						value="1"/>
+			<qitem id="2.8.2"  type="radio" label="2" title="Estudos" 									value="2"/>
+			<qitem id="2.8.3"  type="radio" label="3" title="Agrupamento familiar/reforma"             	value="3"/>
+			<qitem id="2.8.4"  type="radio" label="4" title="Doença/razão de saúde"                		value="4"/>
+			<qitem id="2.8.5"  type="radio" label="5" title="Afetação profissional"               	 	value="5"/>
+			<qitem id="2.8.6"  type="radio" label="6" title="Conflitos comunitários"               		value="6"/>
+			<qitem id="2.8.7"  type="radio" label="7" title="Mudanças climaticas"               	 	value="7"/>
+			<qitem id="2.8.8"  type="radio" label="8" title="Outro (Especifique)"               	 	value="8">
+				<event type="select">
+					<do action="show" target="2.8.10"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.8.10"/>
+				</event>			
+			</qitem>
+			<qitem id="2.8.10"  type="input" var="EMA008A" visible="no" optional="true"/>
+						
+			<qitem id="2.8.9"  type="radio" label="9" title="Não sabe"               	 				value="9"/>
+			
+			<event type="next">				
+				<do action="setnext" value="2.9"/>				
+				<do action="setoptional" target="2.8.10" value="true"/>
+				
+				<if expression="([EMA008] n.eq 8) and ([EMA008A] eq '')">
+					<true>
+						<do action="setnext" value="2.8"/>
+						<do action="setoptional" target="2.8.10" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="2.9"/>
+						<do action="setoptional" target="2.2.38" value="true"/>
+					</false>
+				</if>	
+
+				<do action="set" target="[TEMP_PREENCHEU_QUESTAO_EM08]" value="0"/>
+				<if expression="[EMA008] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_EM08]" value="1"/></true></if>
+				<if expression="[EMA008] n.eq 5"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_EM08]" value="1"/></true></if>
+							
+				<if expression="([EMA003] n.lt 6) and ([TEMP_PREENCHEU_QUESTAO_EM08] n.eq 1)">
+					<true>
+						<do action="setnext" value="2.8"/>
+						<dialog type="message" text="Para a idade declarada não pode ser o motivo principal da partida."/>
+					</true>
+				</if>				
+			</event>
+		</question>
+		
+		<question label="EM-09" id="2.9" title="Nos ultimos 12 meses [TEMP_DATA_REF_EXTENSO] , um membro do seu agregado familiar RECEBEU do estrangeiro, uma remessa em dinheiro?" var="EMA009" next="2.10">
+			<qitem id="2.9.1" type="radio" label="1" title="Sim" value="1"/>
+			<qitem id="2.9.2" type="radio" label="2" title="Não" value="2"/>
+		</question>	
+		
+		<question label="EM-10" id="2.10" title="Nos ultimos 12 meses [TEMP_DATA_REF_EXTENSO] , um membro do seu agregado familiar ENVIOU ao estrangeiro, uma remessa em dinheiro?" var="EMA010" next="">
+			<qitem id="2.10.1" type="radio" label="1" title="Sim" value="1"/>
+			<qitem id="2.10.2" type="radio" label="2" title="Não" value="2"/>
+		</question>					
+	</block>
+
+</questionnaire>

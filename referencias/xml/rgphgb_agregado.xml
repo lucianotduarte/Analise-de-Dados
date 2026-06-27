@@ -1,0 +1,705 @@
+<questionnaire version="1.5.8" name="agregado" description="Questionário Agregado Familiar" start="1">
+	<dictionary section="AF">
+
+		<!-- IDENTIFICACAO GERAL -->
+		<var id="COD_REGIAO" 		type="A"  	question="ID-02" 	description="Código da Região" 								size="2" 	order="1"/>
+		<var id="COD_SETOR" 		type="A"  	question="ID-03" 	description="Código do Setor" 								size="3" 	order="2"/>
+		<var id="MILIEU" 			type="A"  	question="ID-04" 	description="Milieu" 										size="1" 	order="3"/>
+		<var id="COD_DR" 			type="A"  	question="ID-05" 	description="Código do DR" 									size="7" 	order="4"/>
+		<var id="TYPE" 				type="A"  	question="ID-06" 	description="Type BTE" 										size="1" 	order="5"/>
+		<var id="COD_LOC" 			type="A"  	question="ID-07" 	description="Código da Localidade" 							size="11" 	order="6"/>
+		<var id="AFA000" 			type="N" 	question="ID-01" 	description="id do agregado" 								size="24" 	order="7"/>
+
+		<!-- CONDIÇÃO DE VIDA DOS AGREGADOS -->
+		<var id="AFA001"  type="N" question="AF-01" description="ACESSO A INTERNET - O seu agregado possui uma conexão a Internet fixo?"  	    																														size="1"  order="10"/>
+		<var id="AFA002"  type="N" question="AF-02" description="USO DA INTERNET - Um membro do seu agregado usou Internet no seu telemóvel/computador nos últimos 3 meses?"  	    																					size="1"  order="11"/>
+		
+		<var id="AFB001"  type="N" question="AF-03" description="Agricultura de sequeiro? (Lavoura na época da chuva) - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  		size="1"  order="12"/>
+		<var id="AFB002"  type="N" question="AF-03" description="Agricultura de regadio? (Lavoura na época da seca) - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  		size="1"  order="13"/>
+		<var id="AFB003"  type="N" question="AF-03" description="Horticultura? (Cultura de hortaliças) - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  					size="1"  order="14"/>
+		<var id="AFB004"  type="N" question="AF-03" description="Pecuária (criação animais)? - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  								size="1"  order="15"/>
+		<var id="AFB005"  type="N" question="AF-03" description="Apicultura (produção mel)? - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  								size="1"  order="16"/>
+		<var id="AFB006"  type="N" question="AF-03" description="Cultura de caju? - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  											size="1"  order="17"/>
+		<var id="AFB007"  type="N" question="AF-03" description="Outra arboricultura? - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  										size="1"  order="18"/>
+		<var id="AFB008"  type="N" question="AF-03" description="Silvicultura e coleta? - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  									size="1"  order="19"/>
+		<var id="AFB009"  type="N" question="AF-03" description="Pesca e aquacultura? - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  										size="1"  order="20"/>
+		<var id="AFB010"  type="N" question="AF-03" description="Caça - Entre 01 de Junho de 2025 a 31 de Maio de 2026, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  														size="1"  order="21"/>
+		<!--var id="AFB011"  type="N" question="AF-03" description="Agricultura de vaca - Entre o mês de Maio de 2024 ao mês de Abril de 2025, um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:"  									size="1"  order="22"/ -->
+		
+		<var id="AFC001"  type="N" question="AF-04" description="Total de Pessoas - Entre 01 de Junho de 2025 a 31 de Maio de 2026, no total, quantos membros do seu agregado familiar praticaram agricultura? "  													size="2"  order="30"/>
+		<var id="AFC002"  type="N" question="AF-04" description="Total de Masculino - Entre 01 de Junho de 2025 a 31 de Maio de 2026, no total, quantos membros do seu agregado familiar praticaram agricultura? "  												size="2"  order="31"/>
+		<var id="AFC003"  type="N" question="AF-04" description="Total de Feminino - Entre 01 de Junho de 2025 a 31 de Maio de 2026, no total, quantos membros do seu agregado familiar praticaram agricultura? "  												size="2"  order="32"/>
+		
+		<var id="AFC004"  type="N" question="AF-05" description="Qual é a principal fonte de agua utilizada neste agregado?"  	    																																	size="2"  order="33"/>
+		<var id="AFC004A" type="A" question="AF-05" description="Qual é a principal fonte de agua utilizada neste agregado? - Outro"  	    																															size="50" order="34"/>
+		<var id="AFC005"  type="N" question="AF-06" description="Qual é a principal fonte de agua para beber utilizada pelos membros do seu agregado familiar?"  	    																								size="2"  order="35"/>
+		<var id="AFC005A" type="A" question="AF-06" description="Qual é a principal fonte de agua para beber utilizada pelos membros do seu agregado familiar? - Outro"  	    																						size="50" order="36"/>
+		<var id="AFC006"  type="N" question="AF-07" description="Qual é o combustível mais usado para cozinhar?"  	    																																				size="1"  order="37"/>
+		<var id="AFC006A" type="A" question="AF-07" description="Qual é o combustível mais usado para cozinhar? - Outro"  	    																																		size="50" order="38"/>
+		
+		<var id="AFD001"  type="N" question="AF-08" description="Equipamentos(A. Filtro de água): Neste alojamento existem estes bens/meios de conforto?"  	    																										size="1"  order="39"/>
+		<var id="AFD002"  type="N" question="AF-08" description="Equipamentos(B. Arca/Frigorifico): Neste alojamento existem estes bens/meios de conforto?"  	    																									size="1"  order="40"/>
+		<var id="AFD003"  type="N" question="AF-08" description="Equipamentos(C. Radio): Neste alojamento existem estes bens/meios de conforto?"  	    																												size="1"  order="41"/>
+		<var id="AFD004"  type="N" question="AF-08" description="Equipamentos(D. Televisor): Neste alojamento existem estes bens/meios de conforto?"  	    																											size="1"  order="42"/>
+		<var id="AFD005"  type="N" question="AF-08" description="Equipamentos(E. TV por cabo/parabólica): Neste alojamento existem estes bens/meios de conforto?"  	    																								size="1"  order="43"/>
+		<var id="AFD006"  type="N" question="AF-08" description="Equipamentos(F. Gerador elétrico): Neste alojamento existem estes bens/meios de conforto?"  	    																									size="1"  order="44"/>
+		<var id="AFD007"  type="N" question="AF-08" description="Equipamentos(G. Fogão a gaz): Neste alojamento existem estes bens/meios de conforto?"  	    																										size="1"  order="45"/>
+		<var id="AFD008"  type="N" question="AF-08" description="Equipamentos(H. Ventoinha): Neste alojamento existem estes bens/meios de conforto?"  	    																											size="1"  order="46"/>
+		<var id="AFD009"  type="N" question="AF-08" description="Equipamentos(I. Ar condicionado): Neste alojamento existem estes bens/meios de conforto?"  	    																									size="1"  order="47"/>
+		<var id="AFD010"  type="N" question="AF-08" description="Equipamentos(J. Máquina de costura): Neste alojamento existem estes bens/meios de conforto?"  	    																									size="1"  order="48"/>
+		<var id="AFD011"  type="N" question="AF-08" description="Equipamentos(K. Telemóvel): Neste alojamento existem estes bens/meios de conforto?"  	    																											size="1"  order="49"/>
+		<var id="AFD012"  type="N" question="AF-08" description="Equipamentos(L. Telefone  fixo): Neste alojamento existem estes bens/meios de conforto?"  	    																										size="1"  order="50"/>
+		<var id="AFD013"  type="N" question="AF-08" description="Equipamentos(M. Computador/portátil/tablet): Neste alojamento existem estes bens/meios de conforto?"  	    																							size="1"  order="51"/>
+		<var id="AFD014"  type="N" question="AF-08" description="Equipamentos(N. Bicicleta): Neste alojamento existem estes bens/meios de conforto?"  	    																											size="1"  order="52"/>
+		<var id="AFD015"  type="N" question="AF-08" description="Equipamentos(O. Motorizada/mota): Neste alojamento existem estes bens/meios de conforto?"  	    																									size="1"  order="53"/>
+		<var id="AFD016"  type="N" question="AF-08" description="Equipamentos(P. Automóvel): Neste alojamento existem estes bens/meios de conforto?"  	    																											size="1"  order="54"/>
+		<var id="AFD017"  type="N" question="AF-08" description="Equipamentos(Q. Canoa a motor/piroga): Neste alojamento existem estes bens/meios de conforto?"  	    																								size="1"  order="55"/>
+		<var id="AFD018"  type="N" question="AF-08" description="Equipamentos(R. Máquina de lavar roupa): Neste alojamento existem estes bens/meios de conforto?"  	    																								size="1"  order="56"/>
+		<var id="AFD019"  type="N" question="AF-08" description="Equipamentos(S. Microonda): Neste alojamento existem estes bens/meios de conforto?"  	    																											size="1"  order="57"/>
+
+		
+		<!-- **************************************************** -->
+		<!-- SECAO II : EMIGRACAO -->
+		<!-- Obs: As outras questões do block estão no questionario agregados-emigracao.xml -->
+		<!-- **************************************************** -->
+
+		<var id="AFF000" type="N" question="EM-00" description="id do agregado da emigração" 																																											size="1" order="60"/>
+
+		<!-- EMIGROU/FOI VIVER -->
+		<var id="AFF001" type="N" question="E-01"  description="De 01 de Junho de 2025 a 31 de Maio de 2026, algum membro do seu agregado familiar emigrou para fora do pais e reside no estrageiro atualmente?" 													size="1" order="61"/>
+		<var id="AFF002" type="N" question="E-02"  description="Indique quantos emigrantes" 																																											size="2" order="62"/>
+		<var id="AFF003" type="N" question="E-03"  description="status preenchimento da matriz" 																																										size="1" order="63"/>
+		<var id="EMB001" type="N" question="E-04"  description="Todas as pessoas emigradas nos últimos 5 anos (01 de Junho de 2025 a 31 de Maio de 2026) foram listadas?" 																						size="1" order="64"/>
+
+
+		<!-- **************************************************** -->
+		<!-- SECAO III : MORTALIDADE -->
+		<!-- Obs: As outras questões do block estão no questionario agregados-mortalidade.xml -->
+		<!-- **************************************************** -->
+
+		<var id="AFG000" type="N" question="MO-00" description="id do agregado da mortalidade" 																																											size="1" order="70"/>
+
+		<!-- FALECEU -->
+		<var id="AFG001" type="N" question="M-01"  description="Houve óbito no seu agregado familiar nos últimos 12 meses (01 de Junho de 2025 a 31 de Maio de 2026)?" 																							size="1" order="71"/>
+		<var id="AFG002" type="N" question="M-02"  description="Indique quantos faleceram" 																																												size="2" order="72"/>
+		<var id="AFG003" type="N" question="M-03"  description="status preenchimento da matriz" 																																										size="1" order="73"/>
+		<var id="MOB001" type="N" question="M-04"  description="Todas as pessoas que faleceram durante nos últimos anos (01 de Junho de 2025 a 31 de Maio de 2026) foram listadas?" 																				size="1" order="74"/>
+
+		<!-- **************************************************** -->
+		<!-- SECAO IV : LISTAGEM DOS MEMBROS DO AGREGADO FAMILIAR -->
+		<!-- Obs: As outras questões do block estão no questionario agregados-listagem.xml -->
+		<!-- **************************************************** -->
+
+		<var id="AFH000" type="N" question="AF-06" description="id do agregado da listagem" 																																											size="1" order="80"/>
+
+		<!-- CONDIÇÃO DE VIDA DOS AGREGADOS : Total da listagem -->
+		<var id="AFH001" type="N" question="AF-09"  description="Quantas pessoas vivem habitualmente neste agregado e as pessoas que passaram a noite?" 																												size="2" order="81"/>
+		<var id="AFH003" type="N" question="AF-10"  description="status preenchimento da matriz" 																																										size="1" order="82"/>
+		<var id="AFI001" type="N" question="AF-11"  description="Todas as pessoas residentes neste agregado e as visitas já foram listadas?" 																															size="1" order="83"/>
+		<var id="AFI003" type="N" question="AF-12"  description="status preenchimento da matriz" 																																										size="1" order="84"/>
+
+		<var id="OBSERVACAO"  	  type="A"																																																								size="1000" order="85"/>
+		
+	</dictionary>
+
+	<!-- **************************************************** -->
+	<block color="#4CAF50" qcolor="#C4FFC7" label="1" id="1" title="CONDIÇÕES DE VIDA DOS AGREGADOS" start="1.1">
+
+			<!-- VARIAVEIS TEMP PARA CONTROLAR A DATA DE REFERÊNCIA -->
+			<event type="start">
+				<do action="set" target="[TEMP_DATA_REF_EXTENSO]" value="(01 de Junho de 2025 a 31 de Maio de 2026)"></do>
+				<do action="set" target="[TEMP_DATA_REF_EXTENSO_12_MESES]" value="(01 de Junho de 2025 a 31 de Maio de 2026)"></do>
+				<do action="set" target="[TEMP_DATA_REF_EXTENSO_5_ANOS_EMIG]" value="(01 de Junho de 2021 a 31 de Maio de 2026)"></do>
+			</event>			
+		
+		<question label="AF-01" id="1.1" title="O seu agregado possui uma conexão a Internet fixo?" var="AFA001" next="1.2">
+			<qitem id="1.1.1" type="radio" label="1" title="Sim"                            value="1"/>
+			<qitem id="1.1.2" type="radio" label="2" title="Não"                            value="2"/>
+		</question>
+		
+		<question label="AF-02" id="1.2" title="Um membro do seu agregado usou Internet no seu telemóvel/computador nos últimos 3 meses?" var="AFA002" next="1.3">
+			<qitem id="1.2.1" type="radio" label="1" title="Sim"                            value="1"/>
+			<qitem id="1.2.2" type="radio" label="2" title="Não"                            value="2"/>
+		</question>
+		
+		<question label="AF-03" id="1.3" title="Entre [TEMP_DATA_REF_EXTENSO] , um membro do seu agregado familiar praticou uma das seguintes atividades agrícolas:" next="1.4">
+			<qitem id="1.3.1" type="text" label="" title="Agricultura de sequeiro? (Lavoura na época da chuva)"/>
+			<qitem id="1.3.2" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB001"/>
+																					
+			<qitem id="1.3.3" type="text" label="" title="Agricultura de regadio? (Lavoura na época da seca)"/>       
+			<qitem id="1.3.4" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB002"/>
+																						
+			<qitem id="1.3.5" type="text" label="" title="Horticultura? (Cultura de hortaliças)"/>                 
+			<qitem id="1.3.6" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB003"/>
+																						
+			<qitem id="1.3.7" type="text" label="" title="Pecuária (criação animais)?"/>   
+			<qitem id="1.3.8" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB004"/>
+						
+			<qitem id="1.3.9"  type="text"  label="" title="Apicultura (produção mel)?"/>
+			<qitem id="1.3.10" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB005"/>
+																						 
+			<qitem id="1.3.11" type="text"  label="" title="Cultura de caju?"/>             
+			<qitem id="1.3.12" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB006"/>
+																						 
+			<qitem id="1.3.13" type="text"  label="" title="Outra arboricultura?"/>         
+			<qitem id="1.3.14" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB007"/>
+																						 
+			<qitem id="1.3.15" type="text"  label="" title="Silvicultura e coleta?"/>     
+			<qitem id="1.3.16" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB008"/>
+						
+			<qitem id="1.3.17" type="text"  label="" title="Pesca e aquacultura?"/>
+			<qitem id="1.3.18" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB009"/>
+																						 
+			<qitem id="1.3.19" type="text"  label="" title="Caça?"/>                        
+			<qitem id="1.3.20" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB010"/>
+
+			<!--qitem id="1.3.21" type="text"  label="" title="Agricultura de vaca?"/>                        
+			<qitem id="1.3.22" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFB011"/-->
+
+		</question>
+		
+		<question label="AF-04" id="1.4" title="Entre [TEMP_DATA_REF_EXTENSO] , no total, quantos membros do seu agregado familiar praticaram agricultura por conta própria ou para o agregado?" next="1.5">
+			<qitem id="1.4.1" label="Total" 			type="input" var="AFC001"/>
+			<qitem id="1.4.2" label="Masculino" 		type="input" var="AFC002"/>
+			<qitem id="1.4.3" label="Feminino" 			type="input" var="AFC003"/>
+		
+			<event type="next">
+				<do action="setnext" value="1.5"/>
+				<do action="sum" target="[TEMP_TOTAL_PESSOAS]" variable="I" value="[AFC002],[AFC003]"/>
+				<if expression="[TEMP_TOTAL_PESSOAS] n.eq [AFC001]">
+					<false>
+						<do action="setnext" value="1.4"/>
+						<dialog type="message" text="Soma de Masculino e Feminino não pode ser diferente que o total de pessoas."/>
+					</false>
+				</if>
+			</event>
+		
+		</question>
+		
+		<question label="AF-05" id="1.5" title="Qual é a principal fonte de agua utilizada neste agregado?" var="AFC004" next="1.6">
+			<qitem id="1.5.0"  type="text"   label=""    title="ÁGUA CANALIZADA"/>
+			<qitem id="1.5.1"  type="radio"  label="01"  title="No interior da casa"  																		value="1"/>
+			<qitem id="1.5.2"  type="radio"  label="02"  title="No quintal/jardim, parcela"    																value="2"/>
+			<qitem id="1.5.3"  type="radio"  label="03"  title="Na casa do vizinho"  																		value="3"/>
+			<qitem id="1.5.4"  type="radio"  label="04"  title="Fontenário público/oca do incendio"    														value="4"/>
+			<qitem id="1.5.5"  type="radio"  label="05"  title="Furo"    																					value="5"/>
+										
+			<qitem id="1.5.6"  type="text"   label=""    title="POÇO ESCAVADO"/>
+			<qitem id="1.5.7"  type="radio"  label="06"  title="Poço protegido (melhorado)"    																value="6"/>
+			<qitem id="1.5.8"  type="radio"  label="07"  title="Poço não protegido (tradicional)"    														value="7"/>
+										
+			<qitem id="1.5.9"   type="text"  label=""    title="OUTRAS FONTES DE ÁGUA"/>
+			<qitem id="1.5.10"  type="radio" label="08"  title="Nascente protegida"    																		value="8"/>
+			<qitem id="1.5.11"  type="radio" label="09"  title="Nascente desprotegida"    																	value="9"/>
+			<qitem id="1.5.12"  type="radio" label="10"  title="Água da chuva"    																			value="10"/>
+			<qitem id="1.5.13"  type="radio" label="11"  title="Camião cisterna"    																		value="11"/>
+			<qitem id="1.5.14"  type="radio" label="12"  title="Carreta com pequena cisterna"    															value="12"/>
+			<qitem id="1.5.15"  type="radio" label="13"  title="Água de superfície (rio, barragem, lago, mar, corrente, canal, sistema de irrigação)"    	value="13"/>
+			<qitem id="1.5.16"  type="radio" label="96"  title="Outro (Especifique)"  																		value="96">
+				<event type="select">
+					<do action="show" target="1.5.16a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.5.16a"/>
+				</event>			
+			</qitem>
+			<qitem id="1.5.16a"  type="input" var="AFC004A" visible="no" optional="true"/>
+						
+			<event type="next">
+				<do action="setnext" value="1.6"/>
+				<do action="setoptional" target="1.5.16a" value="true"/>
+				
+				<if expression="([AFC004] n.eq 96) and ([AFC004A] eq '')">
+					<true>
+						<do action="setnext" value="1.5"/>
+						<do action="setoptional" target="1.5.16a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="1.6"/>
+						<do action="setoptional" target="1.5.16a" value="true"/>
+					</false>
+				</if>
+			</event>
+		</question>
+		
+		<question label="AF-06" id="1.6" title="Qual é a principal fonte de agua para beber utilizada pelos membros do seu agregado familiar?" var="AFC005" next="1.7">
+			<qitem id="1.6.0"  type="text"   label=""   title="ÁGUA CANALIZADA"/>
+			<qitem id="1.6.1"  type="radio"  label="01"  title="No interior da casa"  														value="1"/>
+			<qitem id="1.6.2"  type="radio"  label="02"  title="No quintal/jardim, parcela"    												value="2"/>
+			<qitem id="1.6.3"  type="radio"  label="03"  title="Na casa do vizinho"  														value="3"/>
+			<qitem id="1.6.4"  type="radio"  label="04"  title="Fontenário público"    														value="4"/>
+			<qitem id="1.6.5"  type="radio"  label="05"  title="Furo"    																	value="5"/>
+
+			<qitem id="1.6.6"  type="text"   label=""    title="POÇO ESCAVADO"/>
+			<qitem id="1.6.7"  type="radio"  label="06"  title="Poço protegido (melhorado)"    												value="6"/>
+			<qitem id="1.6.8"  type="radio"  label="07"  title="Poço não protegido (tradicional)"    										value="7"/>
+
+			<qitem id="1.6.9"  	type="text"  label=""    title="OUTRAS FONTES DE ÁGUA"/>
+			<qitem id="1.6.10"  type="radio" label="08"  title="Nascente protegida"    														value="8"/>
+			<qitem id="1.6.11"  type="radio" label="09"  title="Nascente desprotegida"    													value="9"/>
+			<qitem id="1.6.12" 	type="radio" label="10"  title="Água da chuva"    															value="10"/>
+			<qitem id="1.6.13" 	type="radio" label="11"  title="Camião cisterna"    														value="11"/>
+			<qitem id="1.6.14" 	type="radio" label="12"  title="Carreta com pequena cisterna"    											value="12"/>
+			<qitem id="1.6.15" 	type="radio" label="13"  title="Água de superfície (rio, barragem, lago, canal, sistema de irrigação)"    	value="13"/>
+
+			<qitem id="1.6.16"  type="text"  label=""    title="ÁGUA CONDICIONADA"/>
+			<qitem id="1.6.17"  type="radio" label="14"  title="Agua engarrafada"    														value="14"/>
+			<qitem id="1.6.18"  type="radio" label="15"  title="Agua empacotada"    														value="15"/>
+			<qitem id="1.6.19" type="radio"  label="96"  title="Outro (Especifique)"  														value="96">
+				<event type="select">
+					<do action="show" target="1.6.19a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.6.19a"/>
+				</event>			
+			</qitem>
+			<qitem id="1.6.19a"  type="input" var="AFC005A" visible="no" optional="true"/>
+						
+			<event type="next">
+				<do action="setnext" value="1.7"/>
+				<do action="setoptional" target="1.6.19a" value="true"/>
+				
+				<if expression="([AFC005] n.eq 96) and ([AFC005A] eq '')">
+					<true>
+						<do action="setnext" value="1.6"/>
+						<do action="setoptional" target="1.6.19a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="1.7"/>
+						<do action="setoptional" target="1.6.19a" value="true"/>
+					</false>
+				</if>
+			</event>
+		</question>	
+		
+		<question label="AF-07" id="1.7" title="Qual é o combustível mais usado para cozinhar?" var="AFC006" next="1.8">
+			<qitem id="1.7.1"  type="radio" label="1"  title="Lenha"  																value="1"/>
+			<qitem id="1.7.2"  type="radio" label="2"  title="Carvão"    															value="2"/>
+			<qitem id="1.7.3"  type="radio" label="3"  title="Gás"  																value="3"/>
+			<qitem id="1.7.4"  type="radio" label="4"  title="Petróleo"    															value="4"/>
+			<qitem id="1.7.5"  type="radio" label="5"  title="Resíduos agrícolas/apara/palhas/arbustos"    							value="5"/>
+			<qitem id="1.7.6"  type="radio" label="6"  title="Eletricidade"    														value="6"/>
+			<qitem id="1.7.8"  type="radio" label="8"  title="Outro (Especifique)"  												value="8">
+				<event type="select">
+					<do action="show" target="1.7.8a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.7.8a"/>
+				</event>			
+			</qitem>
+			<qitem id="1.7.8a"  type="input" var="AFC006A" visible="no" optional="true"/>
+						
+			<event type="next">
+				<do action="setnext" value="1.8"/>
+				<do action="setoptional" target="1.7.8a" value="true"/>
+				
+				<if expression="([AFC006] n.eq 8) and ([AFC006A] eq '')">
+					<true>
+						<do action="setnext" value="1.7"/>
+						<do action="setoptional" target="1.7.8a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="1.8"/>
+						<do action="setoptional" target="1.7.8a" value="true"/>
+					</false>
+				</if>
+			</event>
+		</question>
+		
+		<question label="AF-08" id="1.8" title="Neste agregado existem estes bens/meios de conforto? (em funcionamento)" next="4.1">
+			<qitem id="1.8.1" type="text"   title="A. Filtro de água" /> 
+			<qitem id="1.8.2" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD001"/>
+			
+			<qitem id="1.8.3" type="text" 	title="B. Arca/Frigorifico"/>
+			<qitem id="1.8.4" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD002"/>
+			
+			<qitem id="1.8.5" type="text" 	title="C. Radio"/>
+			<qitem id="1.8.6" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD003"/>
+			
+			<qitem id="1.8.7" type="text" 	title="D. Televisor"/>
+			<qitem id="1.8.8" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD004"/>
+			
+			<qitem id="2.13.9"  type="text" title="E. TV por cabo/parabólica"/>
+			<qitem id="2.13.10" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD005"/>
+				
+			<qitem id="1.8.11" type="text" title="F. Gerador elétrico"/>
+			<qitem id="1.8.12" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD006"/>
+				
+			<qitem id="1.8.13" type="text" title="G. Fogão a gaz"/>
+			<qitem id="1.8.14" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD007"/>
+			
+			<qitem id="1.8.15" type="text" title="H. Ventoinha"/>
+			<qitem id="1.8.16" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD008"/>
+				
+			<qitem id="1.8.17" type="text" title="I. Ar condicionado"/>
+			<qitem id="1.8.18" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD009"/>
+			
+			<qitem id="1.8.19" type="text" title="J. Máquina de costura"/>
+			<qitem id="1.8.20" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD010"/>
+			
+			<qitem id="1.8.21" type="text" title="K. Telemóvel"/>
+			<qitem id="1.8.22" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD011"/>
+
+			<qitem id="1.8.23" type="text" title="L. Telefone fixo"/>
+			<qitem id="1.8.24" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD012"/>
+
+			<qitem id="1.8.25" type="text" title="M. Computador/portátil/tablet"/>
+			<qitem id="1.8.26" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD013"/>
+
+			<qitem id="1.8.27" type="text" title="N. Bicicleta"/>
+			<qitem id="1.8.28" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD014"/>
+
+			<qitem id="1.8.29" type="text" title="O. Motorizada/mota"/>
+			<qitem id="1.8.30" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD015"/>
+							
+			<qitem id="1.8.31" type="text" title="P. Automóvel"/>
+			<qitem id="1.8.32" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD016"/>
+
+			<qitem id="1.8.33" type="text" title="Q. Canoa a motor/piroga"/>
+			<qitem id="1.8.34" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD017"/>
+
+			<qitem id="1.8.35" type="text" title="R. Máquina de lavar roupa"/>
+			<qitem id="1.8.36" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD018"/>
+
+			<qitem id="1.8.37" type="text" title="S. Microonda"/>
+			<qitem id="1.8.38" type="radio2" label="1|2" title="Sim|Não" value="1|2" var="AFD019"/>
+						
+			<instruction text="Se AF.08 = 2 (todas as opções), exibir a alerta pois é necessário ao menos 1 equipamento."/>
+			
+			<event type="next">				
+				<do action="setnext" value="4"/>
+				
+				<!-- Validação (1): Verificando se houve alguma opção selecionada -->
+				<do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="0"/>
+				<if expression="[AFD001] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD002] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD003] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD004] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD005] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD006] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD007] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD008] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD009] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD010] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD011] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD012] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD013] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD014] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD015] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD016] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD017] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD018] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+				<if expression="[AFD019] n.ne 0"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AF08]" value="1"/></true></if>
+								
+				<if expression="[TEMP_PREENCHEU_QUESTAO_AF08] n.eq 0">
+					<true>
+						<dialog type="yes_no" text="Confirma que NÃO EXISTE NENHUM bens/meios de conforto?">
+							<yes>
+								<dialog type="message" text="Não foi selecionado nenhum bens/meios de conforto. Nenhuma opção foi excolhida."/>
+								<!--do action="disable_dialog_no_response" /> -->
+								<do action="setnext" value="4"/> 
+							</yes>
+							<!--no>
+								<do action="setnext" value="1.8"/>
+							</no-->
+						</dialog>						
+					</true>
+				</if>
+				
+				<if expression="[TEMP_PREENCHEU_QUESTAO_AF08] n.eq 1">
+					<true>
+						<!-- Validação (2): Verificando se houve só a opção 2 selecionada -->
+						<do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="1"/>
+						<if expression="[AFD001] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD002] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD003] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD004] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD005] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD006] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD007] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD008] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD009] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD010] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD011] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD012] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD013] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD014] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD015] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD016] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD017] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD018] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+						<if expression="[AFD019] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08]" value="0"/></true></if>
+
+						<if expression="[TEMP_PREENCHEU_TUDO_2_QUESTAO_AF08] n.eq 1">
+						<true>
+							<dialog type="yes_no" text="Confirma que NÃO EXISTE NENHUM bens/meios de conforto?">
+								<yes>
+									<dialog type="message" text="Não foi selecionado nenhum bens/meios de conforto."/>
+									<!--do action="disable_dialog_no_response" /> -->
+									<do action="setnext" value="4"/> 
+								</yes>
+								<!--no>
+									<do action="setnext" value="1.8"/>
+								</no-->
+							</dialog>						
+						</true>
+						</if>					
+					</true>
+				</if>							
+			</event>						
+		</question>
+	</block>	
+	<!-- ******************************************************************************** -->
+	<!-- OBSERVAÇÃO: Em NOV/25 foi solicitado a inversão da ordem dos blocos, 			  -->
+	<!--	foi feito no xml mas não foram alteradas as variaveis, assim foi preciso 	  -->
+	<!--	mexer no arquivo para refletir esta alteração de ordem no PDF (impresso).	  -->
+	<!--	ORDEM: Agregado, Listagem, Individuo, Emigação e mortalidade				  -->
+	<!-- ******************************************************************************** -->
+	<block color="#4CAF50" qcolor="#C4FFC7" label="2" id="4" title="LISTAGEM DOS MEMBROS DO AGREGADO FAMILIAR" start="4.1">
+
+		<question label="AF-09" id="4.1" title="Quantas pessoas vivem habitualmente neste agregado e as pessoas que passaram a noite?" next="4.2">
+
+			<qitem id="4.1.1" type="input"  label="Indique quantos:" var="AFH001"/>
+
+			<event type="next">
+				<do action="setnext" value="4.2"/>
+				<do action="create_subquest" target="[AFA000]" value="[AFH001]" prefix="individuo" variable="COD_REGIAO:[COD_REGIAO];COD_SETOR:[COD_SETOR];MILIEU:[MILIEU];COD_DR:[COD_DR];TYPE:[TYPE];COD_LOC:[COD_LOC]">
+					<cancel><do action="setnext" value="4.1"/></cancel>
+				</do>
+				
+				
+				<if expression="[AFH001] eq ''">
+					<true>
+						<do action="setnext" value="4.1"/>
+						<dialog type="message" text="Variável é obrigatória"/>
+					</true>
+				</if>
+			</event>
+			
+			<event type="onclear">
+				<do action="delete_subquest" target="[AFA000]"/>
+			</event>
+		</question>
+
+		<question label="AF-10" id="4.2" title="Listagem" next="5">
+			<qitem id="4.2.1" type="matriz" title="Monte aqui a Lista de individuos" var="AFH003" value="[AFA000]" prefix="agregado_listagem"/>
+		</question>
+
+	</block>
+
+	<!-- ******************************************************************************** -->
+	<!-- OBSERVAÇÃO: Em NOV/25 foi solicitado a inversão da ordem dos blocos, 			  -->
+	<!--	foi feito no xml mas não foram alteradas as variaveis, assim foi preciso 	  -->
+	<!--	mexer no arquivo para refletir esta alteração de ordem no PDF (impresso).	  -->
+	<!--	ORDEM: Agregado, Listagem, Individuo, Emigação e mortalidade				  -->
+	<!-- ******************************************************************************** -->
+	<block color="#4CAF50" qcolor="#C4FFC7" label="3" id="5" title="CONDIÇÕES DE VIDA DOS AGREGADOS" start="5.1">
+
+		<question label="AF-11" id="5.1" title="Todas as pessoas residentes neste agregado e as que passaram a noite já foram listadas?" var="AFI001" next="">
+			<qitem id="5.1.1" type="radio" label="1" title="Sim" value="1"/>
+			<qitem id="5.1.2" type="radio" label="2" title="Não" value="2"/>
+			
+			<event type="next">
+				<do action="setnext" value=""/>
+				<if expression="[AFI001] n.eq 2">
+					<true>
+						<do action="setnext" value="4"/>
+					</true>
+					<false>
+						<!--do action="setnext" value="2.1"/-->
+						<do action="setnext" value="5.2"/>
+					</false>
+				</if>
+				
+				<do action="count_occurrences" target="[TEMP_COUNT_OCCUR_INDIV_RESP]" value="1" variable="IND0060" prefix="[AFA000],individuo"/>
+				<!-- INE: Verificando o registro do CAF na lista de parentesco -->
+				<if expression="([AFI001] n.eq 1) AND ([TEMP_COUNT_OCCUR_INDIV_RESP] n.eq 0)">
+					<true>
+						<dialog type="message" text="Não foi listado o chefe do agregado FAMILIAR, retorne e registre o CAF."/>
+						<do action="setnext" value="4.1"/>
+					</true>
+				</if>
+				
+			</event>
+		</question>
+
+		<!-- ABRE QUESTIONÁRIO DO INDIVIDUO -->
+		<question label="AF-12" id="5.2" title="Prenchimento dos Questionários dos individuos" next="2.1">			
+			<qitem id="5.2.1" type="text"  color="#FF0000" background_color="#FFFB00" title="ATENÇÃO: PREENCHA ABAIXO, PARA CADA ITEM DA LISTA, O QUESTIONÁRIO COMPLETO DE CADA INDIVÍDUO."/>
+			<qitem id="5.2.2" type="matriz" var="AFI003" value="[AFA000]" prefix="individuo"/>					
+		</question>
+		
+	</block>	
+	<!-- **************************************************** -->
+
+	<!-- **************************************************** -->
+	<block color="#4CAF50" qcolor="#C4FFC7" label="4" id="2" title="EMIGRAÇÃO" start="2.1">
+
+		<question label="E-01" id="2.1" title="De [TEMP_DATA_REF_EXTENSO_5_ANOS_EMIG] , alguma pessoa que residia no seu agregado familiar se mudou para fora do país e vive no estrangeiro atualmente?" var="AFF001" next="3">
+			<qitem id="2.1.2" type="radio" label="1" title="Sim" value="1">
+				<event type="select">
+					<do action="show" target="2.1.3"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.1.3"/>
+				</event>
+			</qitem>
+
+			<!--qitem id="2.1.5" type="text"  title="E-02"/-->
+			<qitem id="2.1.3" type="input"  label="E-02.Indique quantos:" var="AFF002" visible="no" optional="true"/>
+
+			<qitem id="2.1.4" type="radio" label="2" title="Não" value="2"/>
+
+			<event type="next">
+				<do action="setnext" value="2.2"/>
+				<do action="setoptional" target="2.1.3" value="true"/>
+
+				<if expression="([AFF001] n.eq 1) and ([AFF002] eq '')">
+					<true>
+						<do action="setnext" value="2.1"/>
+						<do action="setoptional" target="2.1.3" value="false"/>
+					</true>
+					<false>
+						<do action="create_subquest" target="[AFA000]" value="[AFF002]" prefix="agregado_emigracao">
+							<cancel><do action="setnext" value="2.1"/></cancel>
+						</do>
+					</false>
+				</if>
+				
+				<if expression="[AFF001] n.eq 2">
+					<true>
+						<do action="setnext" value="3.1"/>
+						<do action="delete_subquest" target="[AFA000]" prefix="agregado_emigracao"/>
+					</true>
+					<false>
+						<do action="setnext" value="2.2"/>
+					</false>
+				</if>
+				
+				<if expression="([AFF001] n.eq 1) and (([AFF002] n.eq 0) or ([AFF002] eq ''))">
+					<true>
+						<do action="setnext" value="2.1"/>
+						<dialog type="message" text="O número de pessoas que emigraram é obrigatório e pelo menos 1"/>
+					</true>
+				</if>
+				
+			</event>
+
+			<event type="onclear">
+				<do action="hide_clear" target="2.1.3"/>
+				<do action="delete_subquest" target="[AFA000]" prefix="agregado_emigracao"/>
+			</event>
+
+		</question>
+
+		<question label="E-03" id="2.2" title="Listagem" next="2.3">
+			<qitem id="2.2.1" type="matriz" title="Lista de individuos (EMIGRAÇÃO)" var="AFF003" value="[AFA000]" prefix="agregado_emigracao"/>
+		</question>
+		
+		<question label="E-04" id="2.3" title="Todas as pessoas emigradas nos últimos 5 anos [TEMP_DATA_REF_EXTENSO_5_ANOS_EMIG] foram listadas?" var="EMB001" next="3">
+			<qitem id="2.3.1" type="radio" label="1" title="Sim" 	value="1"/>
+			<qitem id="2.3.2" type="radio" label="2" title="Não" 	value="2"/>			
+			
+			<event type="next">
+				<do action="setnext" value="3"/>
+				<if expression="[EMB001] n.eq 2">
+					<true>
+						<do action="setnext" value="2.1"/>
+					</true>
+					<false>
+						<do action="setnext" value="3"/>
+					</false>
+				</if>
+			</event>
+		</question>
+
+	</block>
+	<!-- **************************************************** -->
+
+	<!-- **************************************************** -->
+	<block color="#4CAF50" qcolor="#C4FFC7" label="5" id="3" title="MORTALIDADE" start="3.1">
+
+		<question label="M-01" id="3.1" title="Houve óbito no seu agregado familiar nos últimos 12 meses [TEMP_DATA_REF_EXTENSO_12_MESES] ?" var="AFG001" next="4">
+			<qitem id="3.1.2" type="radio" label="1" title="Sim" value="1">
+				<event type="select">
+					<do action="show" target="3.1.3"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="3.1.3"/>
+				</event>
+			</qitem>
+
+			<!--qitem id="3.1.5" type="text"  title="M-02"/-->
+			<qitem id="3.1.3" type="input"  label="M-02.Indique quantos:" var="AFG002" visible="no" optional="true"/>
+
+			<qitem id="3.1.4" type="radio" label="2" title="Não" value="2"/>
+
+
+			<event type="next">
+				<do action="setnext" value="3.2"/>
+				<do action="setoptional" target="3.1.3" value="true"/>
+
+				<if expression="([AFG001] n.eq 1) and ([AFG002] eq '')">
+					<true>
+						<do action="setnext" value="3.1"/>
+						<do action="setoptional" target="3.1.3" value="false"/>
+					</true>
+					<false>
+						<do action="create_subquest" target="[AFA000]" value="[AFG002]" prefix="agregado_mortalidade">
+							<cancel><do action="setnext" value="3.1"/></cancel>
+						</do>
+					</false>
+				</if>
+				
+				<if expression="[AFG001] n.eq 2">
+					<true>
+						<do action="setnext" value=""/>
+						<do action="delete_subquest" target="[AFA000]" prefix="agregado_mortalidade"/>
+					</true>
+					<false>
+						<do action="setnext" value="3.2"/>
+					</false>
+				</if>
+				
+				<if expression="([AFG001] n.eq 1) and (([AFG002] n.eq 0) or ([AFG002] eq '' ))">
+					<true>
+						<do action="setnext" value="3.1"/>
+						<dialog type="message" text="O número de pessoas que faleceram é obrigatório"/>
+					</true>
+				</if>
+			</event>
+			
+			<event type="onclear">
+				<do action="hide_clear" target="3.1.3"/>
+				<do action="delete_subquest" target="[AFA000]" prefix="agregado_mortalidade"/>
+			</event>
+		</question>
+
+		<question label="M-03" id="3.2" title="Listagem" next="3.3">
+			<qitem id="3.2.1" type="matriz" title="Lista de individuos (MORTALIDADE)" var="AFG003" value="[AFA000]" prefix="agregado_mortalidade"/>
+		</question>
+		
+		<question label="M-04" id="3.3" title="Todas as pessoas que faleceram nos últimos 12 meses [TEMP_DATA_REF_EXTENSO_12_MESES] foram listadas?" var="MOB001" next="4">
+			<qitem id="3.3.1" type="radio" label="1" title="Sim" 	value="1"/>
+			<qitem id="3.3.2" type="radio" label="2" title="Não" 	value="2"/>
+			
+			<event type="next">
+				<do action="setnext" value="4"/>
+				<if expression="[MOB001] n.eq 2">
+					<true>
+						<do action="setnext" value="3.1"/>
+					</true>
+					<false>
+						<do action="setnext" value=""/>
+					</false>
+				</if>
+			</event>
+		</question>
+
+	</block>
+	<!-- **************************************************** -->
+	
+</questionnaire>

@@ -1,0 +1,658 @@
+<questionnaire version="1.6.1" name="alojamento" description="Questionário de Alojamento - RGPH" start="1">
+	<dictionary section="AL">
+
+		<!-- IDENTIFICACAO GERAL -->
+		<var id="COD_REGIAO" 		type="A"  	question="ID-02" 	description="Código da Região" 								size="2" 	order="1"/>
+		<var id="COD_SETOR" 		type="A"  	question="ID-03" 	description="Código do Setor" 								size="3" 	order="2"/>
+		<var id="MILIEU" 			type="A"  	question="ID-04" 	description="Milieu" 										size="1" 	order="3"/>
+		<var id="COD_DR" 			type="A"  	question="ID-05" 	description="Código do DR" 									size="7" 	order="4"/>
+		<var id="TYPE" 				type="A"  	question="ID-06" 	description="Type BTE" 										size="1" 	order="5"/>
+		<var id="COD_LOC" 			type="A"  	question="ID-07" 	description="Código da Localidade" 							size="11" 	order="6"/>
+		<var id="ALA000" 			type="N" 	question="ID-01" 	description="id do alojamento" 								size="22" 	order="7"/>
+		<var id="ED_COD_GEO_FIXO" 	type="A"  	question="ID-09" 	description="Código GEO original do edificio" 				size="19" 	order="8"/>
+		<var id="TIPO_ELEMENTO" 	type="A"  	question="ID-10" 	description="Tipo de Elemento(Unidade/Local/Alojamento)" 	size="20" 	order="9"/>
+
+		<!-- TIPO DE ALOJAMENTO E CONSENTIMENTO -->
+		<var id="ALAQRCODE" 	type="A" 	question="AL-00"	description="Valor do QR Code" 																											size="100" 	order="10"/>
+		<var id="ALA001" 		type="N" 	question="AL-01" 	description="Tipo de unidade" 																											size="1" order="11"/>
+		<var id="ALA002" 		type="N" 	question="AL-02" 	description="Tipo de construção desta unidade de alojamento familiar" 																	size="1" order="12"/>
+		<var id="ALA003" 		type="N" 	question="AL-03" 	description="Condição de ocupação da unidade" 																							size="1" order="13"/>
+		<var id="ALA004" 		type="N" 	question="AL-04" 	description="Consentimento" 																											size="1" order="14"/>
+		
+		<!-- CARACTERISTICAS DA HABITAÇÃO -->
+		<var id="ALB001"  		type="N" 	question="AL-10" 	description="Quantas divisões existem neste alojamento para dormir?"  	    															size="2"  order="20"/>
+		<var id="ALB002"  		type="N" 	question="AL-11" 	description="Estatuto de ocupação deste alojamento"  	    																			size="1"  order="21"/>
+		<var id="ALB002A" 		type="A" 	question="AL-11" 	description="Outro - Estatuto de ocupação deste alojamento"  	    																	size="50" order="22"/>
+		<var id="ALB003"  		type="N" 	question="AL-12" 	description="Qual é o material predominantemente utilizado no pavimento deste alojamento?"  	    									size="1"  order="23"/>
+		<var id="ALB003A" 		type="A" 	question="AL-12" 	description="Outro - Qual é o material predominantemente utilizado no pavimento deste alojamento?"  	    							size="50" order="24"/>
+		<var id="ALB004"  		type="N" 	question="AL-13" 	description="Qual o material predominantemente utilizado nas paredes exteriores deste alojamento?"  	    							size="2"  order="25"/>
+		<var id="ALB004A" 		type="A" 	question="AL-13" 	description="Outro - Qual o material predominantemente utilizado nas paredes exteriores deste alojamento?"  	    					size="50" order="26"/>
+		<var id="ALB005"  		type="N" 	question="AL-14" 	description="Qual o material predominantemente utilizado na cobertura deste alojamento?"  	    										size="1"  order="27"/>
+		<var id="ALB005A" 		type="A" 	question="AL-14" 	description="Outro - Qual o material predominantemente utilizado na cobertura deste alojamento?"  	    								size="50" order="28"/>
+				
+		<var id="ALB008"  		type="N" 	question="AL-17" 	description="Que tipo de instalação sanitária (casa de banho) é utilizada pelos moradores deste alojamento habitualmente?"  	    	size="2"  order="29"/>
+		<var id="ALB008A" 		type="A" 	question="AL-17" 	description="Outro - Que tipo de instalação sanitária (casa de banho) é utilizada pelos moradores deste alojamento habitualmente?"  	size="50" order="30"/>
+		<var id="ALB009"  		type="N" 	question="AL-18" 	description="A instalação sanitária é de uso exclusivo dos moradores deste alojamento?"  	    										size="1"  order="31"/>
+		<var id="ALB010"  		type="N" 	question="AL-19" 	description="Qual o destino do lixo do seu alojamento?"  	    																		size="1"  order="32"/>
+		<var id="ALB010A" 		type="A" 	question="AL-19" 	description="Outro - Qual o destino do lixo do seu alojamento?"  	    																size="50" order="33"/>
+		
+		<var id="ALB012"  		type="N" 	question="AL-21" 	description="Qual é a principal fonte de iluminação utilizada neste alojamento?"  	    												size="2"  order="34"/>
+		<var id="ALB012A" 		type="A" 	question="AL-21" 	description="Outro - Qual é a principal fonte de iluminação utilizada neste alojamento?"  	    										size="50" order="35"/>
+				
+		<!-- Variavel mapeada para gerar os agregados, não mudar -->
+		<var id="ALC001" 		type="N" 	question="AL-23" 	description="Quantos agregados familiares vivem neste alojamento?"  																	size="2" order="40"/>
+
+		<!-- ALOJAMENTO COLECTIVO -->
+		<var id="ALA005" 		type="N" 	question="ALC-01" 	description="Condição de ocupação da unidade (COLETIVO)" 																				size="1"  order="100"/>
+		<var id="ALA006" 		type="N" 	question="ALC-02" 	description="Tipo de construção desta unidade de alojamento Coletivo" 																	size="2"  order="101"/>
+		<var id="ALA007" 		type="A" 	question="ALC-03" 	description="Nome do Alojamento Coletivo" 																								size="50" order="102"/>
+		<var id="ALI001" 		type="N" 	question="ALC-04"   description="Total de pessoas no alojamento colectivo - Listagem das pessoas no aloj. colectivo" 										size="4"  order="103"/>
+		<var id="INU000" 		type="N" 	question="ALC-05"   description="N. de ordem - Listagem das pessoas no aloj. colectivo" 																	size="4"  order="104"/>
+		
+		<var id="OBSERVACAO"  	type="A" 	size="1000" order="120"/>
+				
+	</dictionary>
+
+	<!-- **************************************************** -->
+	<block color="#5b9eb5" qcolor="#FFCC99" label="1" id="1" title="UNIDADE" start="1.0">
+
+		<question label="AL-00" id="1.0" title="Captura do QR Code" next="1.1">
+			<qitem id="1.0.1" type="qrscan" var="ALAQRCODE" optional="true" readonly="false"/>
+						
+			<event type="next">
+				<do action="setnext" value="1.1"/>
+				<if expression="[ALAQRCODE] ne ''">
+					<true>
+						<!-- Ex. 48927-39291-46 -->
+						<do action="check_format" target="[TEMP_FORMAT_QR]" variable="[ALAQRCODE]" value="\d\d\d\d\d-\d\d\d\d\d-\d\d"/>
+						<if expression="[TEMP_FORMAT_QR] n.eq 0">
+							<true>
+								<!-- Formato inválido, devo prender na questao -->
+								<do action="setnext" value="1.0"/>
+								<dialog type="message" text="O formato do QR Code é inválido"/>
+							</true>
+							<false>
+								<do action="set" target="[TEMP_VALIDITY_QR]" value="1"/>
+								<do action="check_qrcode_validity" target="[TEMP_VALIDITY_QR]" variable="[ALAQRCODE]"/>
+								<if expression="[TEMP_VALIDITY_QR] n.eq 0">
+									<true>
+										<!-- QR Code inválido, devo prender na questao -->
+										<do action="setnext" value="1.0"/>
+										<dialog type="message" text="O QR Code é inválido"/>
+									</true>
+									<false>
+										<do action="show_qrcode_caf" variable="[ALAQRCODE]" value="[COD_DR]" target="[TEMP_SAIDA_DADOS_CAF]"/>								
+									</false>
+								</if>
+							</false>
+						</if>
+					</true>
+					<false>
+						<!--INE NOV/25: Se for branco exibir o alerta mas deixar passar para a prox. questão -->
+						<dialog type="yes_no" text="O alojamento/infraestrutura NÃO pode ficar sem identificação. CONFIRMA O QR CODE em branco?">
+							<yes>
+								<do action="setnext" value="1.1"/>
+							</yes>
+							<no>
+								<do action="setnext" value="1.0"/>
+							</no>
+						</dialog>					
+					</false>
+				</if>
+			</event>
+		</question>
+
+		<question label="AL-01" id="1.1" title="Tipo de unidade" var="ALA001" next="1.1a">
+			<qitem id="1.1.1" type="radio" label="1" title="Habitação" 							value="1" instruction="Ir para AL-02"/>
+			<qitem id="1.1.2" type="radio" label="2" title="Infraestrutura ordinária" 			value="2" instruction="FIM"/>
+			<qitem id="1.1.3" type="radio" label="3" title="Infraestrutura coletiva" 			value="3" instruction="Abrir o Questionário Coletivo"/>
+			
+			<event type="next">
+				<do action="setnext" value="1.1a"/>
+				<if expression="[ALA001] n.eq 2">
+					<true>
+						<do action="setnext" value=""/>
+					</true>
+				</if>  
+				
+				<if expression="[ALA001] n.eq 3">
+					<true>
+						<do action="setnext" value="4"/> <!-- COLETIVO -->
+					</true>
+				</if> 
+			</event>		
+		</question>
+		
+		<question label="AL-02" id="1.1a" title="Tipo de construção desta unidade de alojamento familiar" var="ALA002" next="1.2">
+			<qitem id="1.1a.1" type="radio" label="1" title="Construção definitiva" 			value="1"/>
+			<qitem id="1.1a.2" type="radio" label="2" title="Construção precária" 				value="2"/>
+		</question>		
+
+		<question label="AL-03" id="1.2" title="Condição de ocupação da unidade" var="ALA003" next="1.3">
+			<qitem id="1.2.1" type="radio" label="1" title="Ocupado" 							value="1"/>
+			<qitem id="1.2.2" type="radio" label="2" title="Não ocupado" 						value="2" instruction="FIM"/>
+
+			<event type="next">
+				<do action="setnext" value="1.3"/>
+
+				<do action="set" target="[TEMP_UNIDADE_COM_PESSOAS]" value="1"/>
+				<if expression="[ALA001] n.eq 2">
+					<true>
+						<do action="set" target="[TEMP_UNIDADE_COM_PESSOAS]" value="0"/>
+					</true>
+				</if>
+
+				<if expression="[ALA003] n.eq 2">
+					<true>
+						<do action="setnext" value=""/>
+					</true>
+				</if>
+				<if expression="([ALA003] n.eq 1) and ([ALA001] n.eq 1)">
+					<true>
+						<do action="setnext" value="1.3"/>
+					</true>
+				</if>
+				<if expression="([ALA003] n.eq 1) and ([TEMP_UNIDADE_COM_PESSOAS] n.eq 0)">
+					<true>
+						<do action="setnext" value=""/>
+					</true>
+				</if>
+				<if expression="([ALA003] n.eq 1) and ([ALA001] n.eq 3)">
+					<true>
+						<do action="setnext" value="4"/>
+					</true>
+				</if>
+
+			</event>
+		</question>
+
+		<question label="AL-04" id="1.3" title="Consentimento" var="ALA004" next="2">
+			<qitem id="1.3.1" type="radio" label="1" title="Aceitar" 							value="1" instruction="Ir para AL-10"/>
+			<qitem id="1.3.2" type="radio" label="2" title="Ausente" 							value="2" instruction="Questionário Pendente"/>
+			<qitem id="1.3.2" type="radio" label="3" title="Recusa" 							value="3" instruction="Questionário Pendente"/>
+
+			<event type="next">
+				<do action="setnext" value="2"/>
+				<do action="enable_execute_next_on_finalize"/>
+				
+				<if expression="[ALA004] n.eq 1">
+					<true>
+						<do action="setnext" value="2"/>
+					</true>
+				</if>				
+
+				<if expression="[ALA004] n.eq 2">
+					<true>
+						<do action="disable_execute_next_on_finalize"/>
+						<do action="setnext" value=""/>
+						<dialog type="message" text="Questionário pendente de retorno."/>
+					</true>
+				</if>
+				
+				<if expression="[ALA004] n.eq 3">
+					<true>
+						<do action="disable_execute_next_on_finalize"/>
+						<do action="setnext" value=""/>
+					</true>
+				</if>
+			</event>
+		</question>
+	</block>
+	<!-- **************************************************** -->
+	
+	<!-- **************************************************** -->	
+	<block color="#5b9eb5" qcolor="#FFCC99" label="2" id="2" title="Questionário de Alojamento - CARACTERISTICAS DA HABITAÇÃO" start="2.1">
+
+		<question label="AL-10" id="2.1" title="Quantas divisões existem neste alojamento para dormir?" next="2.2">
+			<qitem id="2.1.1" type="input" label="Número de divisões:" var="ALB001"/>
+			
+			<event type="next">
+				<do action="setnext" value="2.2"/>
+				<if expression="([ALB001] n.eq 0) or ([ALB001] eq '')">
+					<true>
+						<dialog type="message" text="Número de divisões não pode ser igual a 0."/>
+						<do action="setnext" value="2.1"/>
+					</true>
+				</if>  
+			</event>		
+			
+		</question>	
+		
+		<question label="AL-11" id="2.2" title="Estatuto de ocupação deste alojamento é:" var="ALB002" next="2.3">
+			<qitem id="2.2.1" type="radio" label="1" title="Ocupado pelo proprietário"  		value="1"/>
+			<qitem id="2.2.2" type="radio" label="2" title="Arrendado à entidade privada"    	value="2"/>
+			<qitem id="2.2.3" type="radio" label="3" title="Cedido/ Emprestado"  				value="3"/>
+			<qitem id="2.2.4" type="radio" label="4" title="Arrendado à entidade pública"    	value="4"/>
+			<qitem id="2.2.5" type="radio" label="5" title="Outro (Especifique)"  				value="5">
+				<event type="select">
+					<do action="show" target="2.2.5a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.2.5a"/>
+				</event>			
+			</qitem>
+			<qitem id="2.2.5a"  type="input" var="ALB002A" visible="no" optional="true"/>
+						
+			<event type="next">
+				<do action="setnext" value="2.3"/>
+				<do action="setoptional" target="2.2.5a" value="true"/>
+				
+				<if expression="([ALB002] n.eq 5) and ([ALB002A] eq '')">
+					<true>
+						<do action="setnext" value="2.2"/>
+						<do action="setoptional" target="2.2.5a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="2.3"/>
+						<do action="setoptional" target="2.2.5a" value="true"/>
+					</false>
+				</if>
+			</event>
+		</question>
+		
+		<question label="AL-12" id="2.3" title="Qual é o material predominantemente utilizado no pavimento deste alojamento?" var="ALB003" next="2.4">
+			<qitem id="2.3.1" type="radio" label="1" title="Cimento"  						value="1"/>
+			<qitem id="2.3.2" type="radio" label="2" title="Mosaico"    					value="2"/>
+			<qitem id="2.3.3" type="radio" label="3" title="Terra batida"  					value="3"/>
+			<qitem id="2.3.4" type="radio" label="4" title="Bosta de vaca"    				value="4"/>
+			<qitem id="2.3.5" type="radio" label="5" title="Tapete em plástico"    			value="5"/>
+			<qitem id="2.3.6" type="radio" label="6" title="Tapete"    						value="6"/>
+			<qitem id="2.3.7" type="radio" label="7" title="Soalho em madeira"    			value="7"/>
+			<qitem id="2.3.8" type="radio" label="8" title="Outro (Especifique)"  			value="8">
+				<event type="select">
+					<do action="show" target="2.3.8a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.3.8a"/>
+				</event>			
+			</qitem>
+			<qitem id="2.3.8a"  type="input" var="ALB003A" visible="no" optional="true"/>
+			
+			<!-- INE 20/Nov/25: Retirado o controle  -->
+			<!-- instruction text="Se AL.11 = 1, aceitar SOMENTE AL.12 = 1,2,7 e 8"/ -->
+						
+			<event type="next">
+				<do action="setnext" value="2.4"/>
+				<do action="setoptional" target="2.3.8a" value="true"/>
+				
+				<if expression="([ALB003] n.eq 8) and ([ALB003A] eq '')">
+					<true>
+						<do action="setnext" value="2.3"/>
+						<do action="setoptional" target="2.3.8a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="2.4"/>
+						<do action="setoptional" target="2.3.8a" value="true"/>
+					</false>
+				</if>
+				
+				<!-- INE 20/Nov/25: Retirado o controle  -->
+				<!--
+				<do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL12]" value="0"/>
+				<if expression="[ALB003] n.eq 3"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL12]" value="1"/></true></if>
+				<if expression="[ALB003] n.eq 4"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL12]" value="1"/></true></if>
+				<if expression="[ALB003] n.eq 5"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL12]" value="1"/></true></if>
+				<if expression="[ALB003] n.eq 6"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL12]" value="1"/></true></if>
+				<if expression="([ALA002] n.eq 1) AND ([TEMP_PREENCHEU_QUESTAO_AL12] n.eq 1)">
+					<true>
+						<do action="setnext" value="2.3"/>
+						<dialog type="message" text="A construção definitiva não aceita este material."/>
+					</true>
+				</if> -->
+			</event>
+		</question>
+		
+		<question label="AL-13" id="2.4" title="Qual o material predominantemente utilizado nas paredes exteriores deste alojamento?" var="ALB004" next="2.5">
+			<qitem id="2.4.1"  type="radio" label="1"  title="Krintim/Troncos/Palha"  						value="1"/>
+			<qitem id="2.4.2"  type="radio" label="2"  title="Lama/Taipe"    								value="2"/>
+			<qitem id="2.4.3"  type="radio" label="3"  title="Krintim com lama"  							value="3"/>
+			<qitem id="2.4.4"  type="radio" label="4"  title="Pedras com lama"    							value="4"/>
+			<qitem id="2.4.5"  type="radio" label="5"  title="Adobe"    									value="5"/>
+			<qitem id="2.4.6"  type="radio" label="6"  title="Contraplacado"    							value="6"/>
+			<qitem id="2.4.7"  type="radio" label="7"  title="Cartão"    									value="7"/>
+			<qitem id="2.4.8"  type="radio" label="8"  title="Madeira reciclada"    						value="8"/>
+			<qitem id="2.4.9"  type="radio" label="9"  title="Blocos de cimento/betão"    					value="9"/>
+			<qitem id="2.4.10" type="radio" label="10" title="Pedra com cimento"    						value="10"/>
+			<qitem id="2.4.11" type="radio" label="11" title="Tijolos"    									value="11"/>
+			<qitem id="2.4.12" type="radio" label="12" title="Adobe reforçado"    							value="12"/>
+			<qitem id="2.4.13" type="radio" label="13" title="Pranchas de madeira"    						value="13"/>
+			<qitem id="2.4.14" type="radio" label="14" title="Outro (Especifique)"  						value="14">
+				<event type="select">
+					<do action="show" target="2.4.14a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.4.14a"/>
+				</event>			
+			</qitem>
+			<qitem id="2.4.14a"  type="input" var="ALB004A" visible="no" optional="true"/>
+			
+			<!-- INE 20/Nov/25: Retirado o controle  -->
+			<!--instruction text="Se AL.11 = 1, aceitar SOMENTE AL.13 = 9, 10, 11 e 14"/ -->
+						
+			<event type="next">
+				<do action="setnext" value="2.5"/>
+				<do action="setoptional" target="2.4.14a" value="true"/>
+				
+				<if expression="([ALB004] n.eq 14) and ([ALB004A] eq '')">
+					<true>
+						<do action="setnext" value="2.4"/>
+						<do action="setoptional" target="2.4.14a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="2.5"/>
+						<do action="setoptional" target="2.4.14a" value="true"/>
+					</false>
+				</if>
+				
+				<!-- INE 20/Nov/25: Retirado o controle  -->
+				<!-- 
+				<do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="0"/>
+				<if expression="[ALB004] n.eq 1"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 2"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 3"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 4"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 5"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 6"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 7"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 8"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 12"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+				<if expression="[ALB004] n.eq 13"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL13]" value="1"/></true></if>
+					
+				<if expression="([ALA002] n.eq 1) AND ([TEMP_PREENCHEU_QUESTAO_AL13] n.eq 1)">
+					<true>
+						<do action="setnext" value="2.4"/>
+						<dialog type="message" text="A construção definitiva não aceita este material."/>
+					</true>
+				</if>	-->			
+			</event>
+		</question>
+		
+		<question label="AL-14" id="2.5" title="Qual o material predominantemente utilizado na cobertura deste alojamento?" var="ALB005" next="2.8">
+			<qitem id="2.5.1"  type="radio" label="1"  title="Zinco/alumínio"  						value="1"/>
+			<qitem id="2.5.2"  type="radio" label="2"  title="Telha"    							value="2"/>
+			<qitem id="2.5.3"  type="radio" label="3"  title="Palha"  								value="3"/>
+			<qitem id="2.5.4"  type="radio" label="4"  title="Fibrocimento"    						value="4"/>
+			<qitem id="2.5.5"  type="radio" label="5"  title="Cimento/ betão /Lage"    				value="5"/>
+			<qitem id="2.5.6"  type="radio" label="6"  title="Folha de cibe"    					value="6"/>
+			<qitem id="2.5.7"  type="radio" label="7"  title="Folha de palmeira"    				value="7"/>
+			<qitem id="2.5.8"  type="radio" label="8"  title="Outro (Especifique)"  				value="8">
+				<event type="select">
+					<do action="show" target="2.5.8a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.5.8a"/>
+				</event>			
+			</qitem>
+			<qitem id="2.5.8a"  type="input" var="ALB005A" visible="no" optional="true"/>
+					
+			<!-- INE 20/Nov/25: Retirado o controle  -->
+			<!-- text="Se AL.11 = 1, aceitar SOMENTE AL.14 = 1,2,4,5 e 8"/ -->
+					
+			<event type="next">
+				<do action="setnext" value="2.8"/>
+				<do action="setoptional" target="2.5.8a" value="true"/>
+				
+				<if expression="([ALB005] n.eq 8) and ([ALB005A] eq '')">
+					<true>
+						<do action="setnext" value="2.5"/>
+						<do action="setoptional" target="2.5.8a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="2.8"/>
+						<do action="setoptional" target="2.5.8a" value="true"/>
+					</false>
+				</if>
+				
+				<!-- INE 20/Nov/25: Retirado o controle  -->
+				<!--
+				<do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL14]" value="0"/>
+				<if expression="[ALB005] n.eq 3"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL14]" value="1"/></true></if>
+				<if expression="[ALB005] n.eq 6"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL14]" value="1"/></true></if>
+				<if expression="[ALB005] n.eq 7"><true><do action="set" target="[TEMP_PREENCHEU_QUESTAO_AL14]" value="1"/></true></if>
+								
+				<if expression="([ALA002] n.eq 1) AND ([TEMP_PREENCHEU_QUESTAO_AL14] n.eq 1)">
+					<true>
+						<do action="setnext" value="2.5"/>
+						<dialog type="message" text="A construção definitiva não aceita este material."/>
+					</true>
+				</if> -->
+			</event>
+		</question>
+		
+		<question label="AL-17" id="2.8" title="Que tipo de instalação sanitária (casa de banho) é utilizada pelos membros deste alojamento habitualmente? " var="ALB008" next="2.9">
+			<qitem id="2.8.0"  type="text"  label=""   title="INSTALAÇÃO SANITÁRIA CONECTADA"/>
+			<qitem id="2.8.1"  type="radio" label="01"  title="Conectada ao sistema de esgoto"  								value="1"/>
+			<qitem id="2.8.2"  type="radio" label="02"  title="Conectada a fossa séptica"    									value="2"/>
+			<qitem id="2.8.3"  type="radio" label="03"  title="Conectada as latrinas"  											value="3"/>
+			<qitem id="2.8.4"  type="radio" label="04"  title="Conectada ao ar livre"    										value="4"/>
+			<qitem id="2.8.5"  type="radio" label="05"  title="Conectado a um lugar desconhecido"    							value="5"/>
+									
+			<qitem id="2.8.6"  type="text"  label=""    title="LATRINAS/RETRETES"/>
+			<qitem id="2.8.7"  type="radio" label="06"  title="Latrinas melhoradas com tampa ligada a fossa e ventilada"    	value="6"/>
+			<qitem id="2.8.8"  type="radio" label="07"  title="Latrinas melhoradas coberta"    									value="7"/>
+			<qitem id="2.8.9"  type="radio" label="08"  title="Retrete"    														value="8"/>
+			<qitem id="2.8.10" type="radio" label="09"  title="Latrinas a compostagem"    										value="9"/>
+			<qitem id="2.8.11" type="radio" label="10"  title="Não tem casa de banho/mato/natureza"    							value="10" instruction="Ir para AL-19"/>
+			<qitem id="2.8.12" type="radio" label="96"  title="Outro (Especifique)"  											value="96">
+				<event type="select">
+					<do action="show" target="2.8.12a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.8.12a"/>
+				</event>			
+			</qitem>
+			<qitem id="2.8.12a"  type="input" var="ALB008A" visible="no" optional="true"/>
+						
+			<event type="next">
+				<do action="setnext" value="2.9"/>
+				<do action="setoptional" target="2.8.12a" value="true"/>
+				
+				<if expression="([ALB008] n.eq 96) and ([ALB008A] eq '')">
+					<true>
+						<do action="setnext" value="2.8"/>
+						<do action="setoptional" target="2.8.12a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="2.9"/>
+						<do action="setoptional" target="2.8.12a" value="true"/>
+					</false>
+				</if>
+
+				<if expression="[ALB008] n.eq 10">
+					<true>
+						<do action="setnext" value="2.10"/>
+					</true>
+				</if>
+
+			</event>
+		</question>
+
+		<question label="AL-18" id="2.9" title="A instalação sanitária é de uso exclusivo dos moradores deste alojamento?" var="ALB009" next="2.10">
+			<qitem id="2.9.1"  type="radio" label="1"  title="Sanitário de uso exclusivo"  			value="1"/>
+			<qitem id="2.9.2"  type="radio" label="2"  title="Sanitário de uso Compartilhado"    	value="2"/>
+		</question>
+
+		<question label="AL-19" id="2.10" title="Qual o destino do lixo do seu alojamento?" var="ALB010" next="2.12">
+			<qitem id="2.10.1"  type="radio" label="1"  title="Coletado por serviço de limpeza"  			value="1"/>
+			<qitem id="2.10.2"  type="radio" label="2"  title="Colocado em Tanque de lixo"    				value="2"/>
+			<qitem id="2.10.3"  type="radio" label="3"  title="Queimado ou enterrado no quintal"  			value="3"/>
+			<qitem id="2.10.4"  type="radio" label="4"  title="Vazado em terreno livre ou rua"    			value="4"/>
+			<qitem id="2.10.8"  type="radio" label="8"  title="Outro (Especifique)"  						value="8">
+				<event type="select">
+					<do action="show" target="2.10.8a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.10.8a"/>
+				</event>			
+			</qitem>
+			<qitem id="2.10.8a"  type="input" var="ALB010A" visible="no" optional="true"/>
+						
+			<event type="next">
+				<do action="setnext" value="2.12"/>
+				<do action="setoptional" target="2.10.8a" value="true"/>
+				
+				<if expression="([ALB010] n.eq 8) and ([ALB010A] eq '')">
+					<true>
+						<do action="setnext" value="2.10"/>
+						<do action="setoptional" target="2.10.8a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="2.12"/>
+						<do action="setoptional" target="2.10.8a" value="true"/>
+					</false>
+				</if>
+			</event>
+		</question>		
+		
+		<question label="AL-21" id="2.12" title="Qual é a principal fonte de iluminação utilizada neste alojamento?" var="ALB012" next="3">
+			<qitem id="2.12.0"  type="text"  label=""    title="ELÉTRICA"/>
+			<qitem id="2.12.1"  type="radio" label="01"  title="Rede Publica"  																value="1"/>
+			<qitem id="2.12.2"  type="radio" label="02"  title="Rede privada"    															value="2"/>
+			<qitem id="2.12.3"  type="radio" label="03"  title="Gerador particular no domicilio"  											value="3"/>
+			<qitem id="2.12.4"  type="radio" label="04"  title="Gerador do vizinho"    														value="4"/>
+			<qitem id="2.12.5"  type="radio" label="05"  title="Gerador de empresa ou serviço"    											value="5"/>
+			<qitem id="2.12.6"  type="radio" label="06"  title="Painel solar"    															value="6"/>
+			<qitem id="2.12.7"  type="radio" label="07"  title="Lâmpada de bolso/lâmpada de mão/lanterna com pilha/batarias recargáveis"    value="7"/>
+									
+			<qitem id="2.12.8"  type="text"  label=""    title="NÃO ELÉTRICA"/>
+			<qitem id="2.12.9"  type="radio" label="08"  title="Vela"    																	value="8"/>
+			<qitem id="2.12.10" type="radio" label="09"  title="Gasóleo/Petróleo"    														value="9"/>
+			<qitem id="2.12.11" type="radio" label="10"  title="Gás"    																	value="10"/>
+			<qitem id="2.12.12" type="radio" label="11"  title="Lâmpada a óleo vegetal"    													value="11"/>
+			<qitem id="2.12.96" type="radio" label="96"  title="Outro (Especifique)"  														value="96">
+				<event type="select">
+					<do action="show" target="2.12.96a"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="2.12.96a"/>
+				</event>			
+			</qitem>
+			<qitem id="2.12.96a"  type="input" var="ALB012A" visible="no" optional="true"/>
+						
+			<event type="next">
+				<do action="setnext" value="3"/>
+				<do action="setoptional" target="2.12.96a" value="true"/>
+				
+				<if expression="([ALB012] n.eq 96) and ([ALB012A] eq '')">
+					<true>
+						<do action="setnext" value="2.12"/>
+						<do action="setoptional" target="2.12.96a" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="3"/>
+						<do action="setoptional" target="2.12.96a" value="true"/>
+					</false>
+				</if>
+			</event>
+		</question>		
+	</block>
+	<!-- **************************************************** -->
+	<block color="#5b9eb5" qcolor="#FFCC99" label="3" id="3" title="Questionário de Alojamento" start="3.1">
+		<question label="AL-23" id="3.1" title="Quantos agregados familiares vivem neste alojamento(FOGÃO)?" next="">
+			<qitem id="3.1.1" type="input" label="Número de agregados familiares" var="ALC001"/>
+
+			<event type="next">
+				<do action="setnext" value=""/>
+				<do action="create_subquest" target="[ALA000]" value="[ALC001]" prefix="agregado" variable="COD_REGIAO:[COD_REGIAO];COD_SETOR:[COD_SETOR];MILIEU:[MILIEU];COD_DR:[COD_DR];TYPE:[TYPE];COD_LOC:[COD_LOC]">
+					<cancel><do action="setnext" value="3.1"/></cancel>
+				</do>
+			</event>
+			
+			<event type="onclear">
+				<do action="delete_subquest" target="[ALA000]"/>
+			</event>
+		</question>		
+	</block>
+	
+	<!-- **************************************************** -->
+	<!-- 		QUESTIONÁRIO DO ALOJAMENTO COLECTIVO		  -->
+	<!-- **************************************************** -->
+	<block color="#5b9eb5" qcolor="#FFCC99" label="4" id="4" title="QUESTIONÁRIO DO ALOJAMENTO COLECTIVO" start="4.1">
+		
+		<question label="ALC-01" id="4.1" title="Condição de ocupação do alojamento (COLETIVO)" var="ALA005" next="1.6">
+			<qitem id="4.1.1" type="radio" label="1" title="Ocupado" 				value="1"/>
+			<qitem id="4.1.2" type="radio" label="2" title="Não ocupado" 			value="2" instruction="FIM"/>
+
+			<event type="next">
+				<do action="setnext" value="4.2"/>
+				
+				<if expression="[ALA005] n.eq 2">
+					<true>
+						<do action="setnext" value=""/>
+					</true>
+				</if> 			
+			</event>
+		</question>		
+		
+		<question label="ALC-02" id="4.2" title="Tipo do alojamento Coletivo:" var="ALA006" next="4.3">
+			<qitem id="4.2.1"  type="radio" label="1"  title="Hotel" 														value="1"/>
+			<qitem id="4.2.2"  type="radio" label="2"  title="Apart Hotel"  												value="2"/>
+			<qitem id="4.2.3"  type="radio" label="3"  title="Residência" 													value="3"/>
+			<qitem id="4.2.4"  type="radio" label="4"  title="Orfanato" 													value="4"/>
+			<qitem id="4.2.5"  type="radio" label="5"  title="Pensao" 														value="5"/>
+			<qitem id="4.2.6"  type="radio" label="6"  title="Lar de freiras (Irmas)" 										value="6"/>
+			<qitem id="4.2.7"  type="radio" label="7"  title="Lares de padres / Seminarios" 								value="7"/>
+			<qitem id="4.2.8"  type="radio" label="8"  title="Hospital de referência nacional" 								value="8"/>
+			<qitem id="4.2.9"  type="radio" label="9"  title="Hospital de referência regional" 								value="9"/>
+			<qitem id="4.2.10" type="radio" label="10" title="Quartel militar" 												value="10"/>
+			<qitem id="4.2.11" type="radio" label="11" title="Quartel/acampamento da polícia" 								value="11"/>
+			<qitem id="4.2.12" type="radio" label="12" title="Prisão" 														value="12"/>
+			<qitem id="4.2.13" type="radio" label="13" title="Centros de atendimento a deficientes" 						value="13"/>
+			<qitem id="4.2.14" type="radio" label="14" title="Centro de atendimento psicossocial/VBG" 						value="14"/>
+			<qitem id="4.2.15" type="radio" label="15" title="Centro de atendimento infantil" 								value="15"/>
+			<qitem id="4.2.16" type="radio" label="16" title="Centro de acolhimento de crianças muçulmana (Daara)" 			value="16"/>	
+			<qitem id="4.2.17" type="radio" label="17" title="Centro de Ensino Religioso" 									value="17"/>	
+			<qitem id="4.2.18" type="radio" label="18" title="Centro de acolhimento para desabrigados" 						value="18"/>	
+		</question>				
+				
+		<question label="ALC-03" id="4.3" title="Nome do Alojamento Coletivo" next="4.4">
+			<qitem id="4.3.1" type="input" var="ALA007" />
+		</question>		
+		
+		<question label="ALC-04" id="4.4" title="Total de pessoas no alojamento colectivo" next="4.5">
+			<qitem id="4.4.1" type="input" label="Total de pessoas" var="ALI001"/>
+
+			<instruction text="ATENÇÃO: Se o total de pessoas no coletivo for superior a 50 informe ao seu Controlador."/>
+			
+			<event type="next">
+				<do action="setnext" value="4.5"/>
+				
+				<if expression="[ALI001] n.gt 50">
+					<true>
+						<dialog type="yes_no" text="Confirma que total de pessoas no coletivo é superior a 50?">
+							<yes>
+								<dialog type="message" text="O total de pessoas no coletivo é superior a 50 informe ao seu Controlador."/>
+								<do action="setnext" value="4.5"/>
+							</yes>
+						</dialog>
+					</true>
+				</if>				
+				
+				<do action="create_subquest" target="[ALA000]" value="[ALI001]" prefix="individuo_coletivo">
+					<cancel><do action="setnext" value="4.4"/></cancel>
+				</do>
+			</event>
+			
+			<event type="onclear">
+				<do action="delete_subquest" target="[ALA000]" prefix="individuo_coletivo"/>
+			</event>
+		</question>
+
+		<question label="ALC-05" id="4.5" title="Listagem de pessoas no alojamento coletivo" next="">
+			<qitem id="4.5.1" type="text"  color="#FF0000" background_color="#FFFB00" title="ATENÇÃO: PREENCHA ABAIXO, PARA CADA ITEM DA LISTA, O QUESTIONÁRIO COMPLETO DE CADA INDIVÍDUO."/>
+			<qitem id="4.5.2" type="matriz" title="Pessoas no alojamento colectivo" var="INU000" value="[ALA000]" prefix="individuo_coletivo"/>
+		</question>
+	</block>
+
+	<!-- **************************************************** -->
+
+	<!-- **************************************************** -->
+
+</questionnaire>

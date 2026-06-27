@@ -1,0 +1,375 @@
+<questionnaire version="1.5.8" name="mortalidade" description="Questionário Agregado Familiar - Mortalidade" start="3">
+	<dictionary section="MO">
+
+		<!-- **************************************************** -->
+		<!-- SECAO III : MORTALIDADE -->
+		<!-- **************************************************** -->
+		<!-- IDENTIFICACAO GERAL -->
+		<var id="COD_REGIAO" 		type="A"  	question="ID-02" 	description="Código da Região" 								size="2" 	order="1"/>
+		<var id="COD_SETOR" 		type="A"  	question="ID-03" 	description="Código do Setor" 								size="3" 	order="1"/>
+		<var id="MILIEU" 			type="A"  	question="ID-04" 	description="Milieu" 										size="1" 	order="1"/>
+		<var id="COD_DR" 			type="A"  	question="ID-05" 	description="Código do DR" 									size="7" 	order="1"/>
+		<var id="TYPE" 				type="A"  	question="ID-06" 	description="Type BTE" 										size="1" 	order="1"/>
+		<var id="COD_LOC" 			type="A"  	question="ID-07" 	description="Código da Localidade" 							size="11" 	order="1"/>
+
+		<!-- FALECEU -->
+		<!-- Para cada pessoa que faleceu durante o período de referência (de Maio 2020 a Abril 2025), indique: -->
+		<var id="MOA000"   type="N" question="MO-00" description="id do individuo" 																																					size="26" order="1"/>
+		<var id="MOA000A"  type="A" question="MO-01" description="Qual era o nome do falecido(a)?" 																																	size="20" order="2"/>
+		<var id="MOA000B"  type="A" question="MO-01" description="Qual era o apelido do falecido(a)?" 																																size="20" order="3"/>
+		<var id="MOA001"   type="N" question="MO-02" description="Qual era o sexo do falecido(a)?" 																																	size="1"  order="4"/>
+		<var id="MOA002A"  type="N" question="MO-03" description="Qual era a idade do falecido(a) quando morreu? " 																												  	size="1"  order="5"/>
+		<var id="MOA002"   type="N" question="MO-03" description="Informe o dia - Se Idade inferior a 1 mês, escrever 00" 																											size="2"  order="6"/>
+		<var id="MOA003"   type="N" question="MO-03" description="Informe o mês - Se Idade inferior a 1 ano, escrever em meses" 																									size="2"  order="7"/>
+		<var id="MOA004"   type="N" question="MO-03" description="Informe o ano - A partir de 1 ano, escrever em anos completos " 																									size="3"  order="8"/>
+		
+		<var id="MOA005"  type="N" question="MO-04" description="Informe o data ou não sabe - Qual a data de falecimento de (nome)?" 																								size="1"  order="9"/>
+		<var id="MOA006"  type="N" question="MO-04" description="Qual é a data de nascimento de (nome)?" 																															size="10" order="10"/>
+		<var id="MOA006A" type="N" question="MO-04" description="Informe o dia - Da data de falecimento de (nome)?" 																												size="2"  order="11"/>
+		<var id="MOA006B" type="N" question="MO-04" description="Informe o mês - Da data de falecimento de (nome)?" 																												size="2"  order="12"/>
+		<var id="MOA006C" type="N" question="MO-04" description="Informe o ano - Da data de falecimento de (nome)?" 																												size="4"  order="13"/>
+		
+		<var id="MOA009"  type="N" question="MO-05"   description="(Nome) faleceu por acidente, violencia, homicidio ou suicídio?: (óbito de falecidos de qualquer idade):" 														size="4"  order="14"/>
+			
+		<!--var id="MOC001"   type="N" question="MO-03" description="OBITO MATERNA (óbito de mulher de 12 a 49 anos) Houve óbito no seu agregado familiar nos últimos 12 meses (entre os mêses de Maio de 2024 à Abril de 2025) ?" 	size="1"  order="11"/ -->
+		<var id="MOC002"  type="N" question="MO-06" description="OBITO MATERNA (óbito de mulher de 12 a 49 anos) Faleceu numa das seguintes condições:" 																			size="1"  order="15"/>
+		
+		<var id="NOME_FALECIDO_MOR"  			type="A" question="ID-20" description="nome ou apelido do falecido(a)" 																												size="50" order="20"/>
+		<var id="IDADE_INDIVIDUO_EM_ANOS_MOR"  	type="N" question="ID-21" description="idade do falecido(a)" 																														size="3"  order="21"/>
+		<var id="INFO_ITEM" 				    type="A" 	size="40" 	order="22"/>		
+		<var id="OBSERVACAO"  					type="A"	size="1000" order="23"/>
+		
+	</dictionary>
+
+	<!-- **************************************************** -->
+	<block label="5" id="3" title="Questionário do Agregado Familiar - MORTALIDADE" start="3.1">
+	
+		<!-- **************************************************** -->
+		<!-- SERÁ INICIADO PELA QUESTIONARIO AGREGRADO FAMILIAR   -->
+		<!-- **************************************************** -->
+		
+			<!-- VARIAVEIS TEMP PARA CONTROLAR A DATA DE REFERÊNCIA -->
+			<event type="start">
+				<do action="set" target="[TEMP_DATA_REF_EXTENSO_12_MESES]" value="(01 de Junho de 2025 a 31 de Maio de 2026)"></do>
+				<do action="set" target="[TEMP_DATA_REF]" value="20260601"></do>
+				<do action="set" target="[TEMP_DATA_REF_MIN]" value="20250601"></do>
+				<do action="set" target="[TEMP_DATA_REF_MAX]" value="20260531"></do>			
+			</event>
+		
+		<question label="MO-01" id="3.1" title="Para cada pessoa que faleceu nos últimos 12 meses [TEMP_DATA_REF_EXTENSO_12_MESES] , indique:" next="3.2">
+			<qitem id="3.1.1" type="text" label="MO-01.1" title="Qual era o nome do falecido(a)?"/>
+			<qitem id="3.1.2" type="input"  label="Nome" 	var="MOA000A"/>
+			<qitem id="3.1.3" type="input"  label="Apelido" var="MOA000B" optional="true"/>
+			
+			<event type="next">
+				<do action="setnext" value="3.2"/>
+				<do action="setoptional" target="3.1.3" value="true"/>
+				<do action="set" target="[NOME_FALECIDO_MOR]" value="0"/>
+				<if expression="([MOA000A] eq '') AND ([MOA000B] eq '')">
+					<true>
+						<do action="setnext" value="3.1"/>
+						<dialog type="message" text="Nome OU apelido de cada pessoa falecida é obrigatório"/>
+					</true>
+				</if>
+				
+				<if expression="[MOA000A] ne ''">
+					<true>
+						
+						<do action="set" target="[NOME_FALECIDO_MOR]" value="[MOA000A]"/>
+					</true>
+					<false>
+						<do action="setoptional" target="3.1.2" value="true"/>
+						<do action="set" target="[NOME_FALECIDO_MOR]" value="[MOA000B]"/>
+					</false>
+				</if>			
+			</event>
+		</question>
+		
+		<question label="MO-02" id="3.2" title="Para cada pessoa que faleceu nos últimos 12 meses [TEMP_DATA_REF_EXTENSO_12_MESES] , indique:" var="MOA001" next="3.3">
+			<qitem id="3.2.1" type="text" label="MO-02.1" title="Qual era o sexo do falecido(a)?"/>
+			<qitem id="3.2.2" type="radio" label="1" title="Masculino" 	value="1"/>
+			<qitem id="3.2.3" type="radio" label="2" title="Feminino" 	value="2"/>
+			
+			<event type="next">
+				<do action="setnext" value="3.3"/>
+				<if expression="[MOA001] eq ''">
+					<true>
+						<do action="setnext" value="3.2"/>
+						<dialog type="message" text="Sexo de cada pessoa falecida é obrigatório"/>
+					</true>
+				</if>
+			</event>
+		</question>
+			
+		<question label="MO-03" id="3.3" title="Para cada pessoa que faleceu nos últimos 12 meses [TEMP_DATA_REF_EXTENSO_12_MESES] , indique:" var="MOA002A" next="3.4">
+			<qitem id="3.3.4" type="text" label="MO-03.1" title="Qual era a idade do falecido(a) quando morreu?"/>
+			
+			<qitem id="3.3.5" type="radio" label="1" title="Faleceu com menos de um mês de vida (Recém-nascido)." 	value="1">
+				<event type="select">
+					<do action="show" target="3.3.6"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="3.3.6"/>
+				</event>
+			</qitem>
+			<qitem id="3.3.6" type="input" label="Quantos Dia(s) de vida?"  var="MOA002" visible="no" optional="false"/>
+			
+			
+			<qitem id="3.3.7" type="radio" label="2" title="Faleceu entre 1 a 11 meses de vida." 	value="2">
+				<event type="select">
+					<do action="show" target="3.3.8"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="3.3.8"/>
+				</event>
+			</qitem>
+			<qitem id="3.3.8" type="input" label="Quantos Mes(es) de vida?" var="MOA003" visible="no" optional="false"/>
+			
+			
+			<qitem id="3.3.9" type="radio"  label="3" title="Faleceu com um ano ou mais de idade." 	value="3">
+				<event type="select">
+					<do action="show" target="3.3.10"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="3.3.10"/>
+				</event>
+			</qitem>
+			<qitem id="3.3.10" type="input" label="Quantos Ano(s) de idade?" var="MOA004" visible="no" optional="false"/>
+			
+			<event type="next">
+				<do action="setnext" value="3.4"/>				
+				<do action="set" target="[IDADE_INDIVIDUO_EM_ANOS_MOR]" value="0"/>
+				<do action="setoptional" target="3.3.6"  value="true"/>
+				<do action="setoptional" target="3.3.8"  value="true"/>
+				<do action="setoptional" target="3.3.10" value="true"/>
+				
+				<!-- DIA -->
+				<if expression="([MOA002A] n.eq 1) and ([MOA002] n.gte 31)">
+					<true>
+						<do action="setnext" value="3.3"/>
+						<dialog type="message" text="Dia invalido! Preencha corretamente o mês de 01 a 30."/>
+					</true>					
+				</if>
+				
+				<!-- MÊS -->
+				<if expression="([MOA002A] n.eq 2) and ([MOA002] n.gte 12)">
+					<true>
+						<do action="setnext" value="3.3"/>
+						<dialog type="message" text="Mês invalido! O valor máximo é 11."/>
+					</true>					
+				</if>
+				
+				<!-- ANO -->
+				<if expression="([MOA002A] n.eq 3) and ([MOA002] n.gte 101)">
+					<true>
+						<dialog type="yes_no" text="CONFIRMA que o valor é maior que 100 anos?">
+							<yes>
+								<dialog type="message" text="O valor inserido é maior que 100 anos."/>
+							</yes>
+						</dialog>
+					</true>			
+				</if>
+
+				<if expression="([MOA002A] n.eq 1) and ([MOA002] eq '')">
+					<true>
+						<do action="setnext" value="3.3"/>						
+						<do action="setoptional" target="3.3.6" value="false"/>
+						<dialog type="message" text="Idade do falecido não declarado em pelo menos um dos casos (Dias: inferior a 1 mês)."/>
+					</true>
+				</if>
+				
+				<if expression="([MOA002A] n.eq 2) and ([MOA003] eq '')">
+					<true>
+						<do action="setnext" value="3.3"/>						
+						<do action="setoptional" target="3.3.8" value="false"/>
+						<dialog type="message" text="Idade do falecido não declarado em pelo menos um dos casos (Meses: inferior a 1 ano)"/>
+					</true>
+				</if>
+				
+				<if expression="([MOA002A] n.eq 3) and ([MOA004] eq '')">
+					<true>
+						<do action="setnext" value="3.3"/>						
+						<do action="setoptional" target="3.3.10" value="false"/>
+						<dialog type="message" text="Idade do falecido não declarado em pelo menos um dos casos (Anos: A partir de 1 ano)"/>
+					</true>
+				</if>
+				
+				<if expression="[MOA002A] eq ''">
+					<true>
+						<do action="setnext" value="3.3"/>						
+						<dialog type="message" text="Idade do falecido não declarado em pelo menos um dos casos"/>
+					</true>
+				</if>
+								
+				<if expression="[MOA004] ne ''">
+					<true>
+						<do action="set" target="[IDADE_INDIVIDUO_EM_ANOS_MOR]" value="[MOA004]"/>
+					</true>					
+				</if> 	
+								
+			</event>
+		</question>
+
+		<question label="MO-04" id="3.4" title="Para cada pessoa que faleceu nos últimos 12 meses [TEMP_DATA_REF_EXTENSO_12_MESES] , indique:" var="MOA005" next="3.5">
+		
+			<qitem id="3.4.0" type="text" label="MO-04.1" title="Qual é a data de falecimento de [NOME_FALECIDO_MOR] ?"/>
+						
+			<qitem id="3.4.1" type="radio"  label="1" title="Data de falecimento" value="1">
+				<event type="select">
+					<do action="show" target="3.4.2"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="3.4.2"/>
+				</event>
+			</qitem>		
+		
+			<!--
+			<qitem id="3.4.2" type="date" var="MOA006">
+				<event type="change">
+					<do action="getday"   target="MOA006A" value="[MOA006]"/>
+					<do action="getmonth" target="MOA006B" value="[MOA006]"/>
+					<do action="getyear"  target="MOA006C" value="[MOA006]"/>
+				</event>
+			</qitem> -->
+			
+			<qitem id="3.4.2" type="input3date" var="MOA006" visible="no" optional="true"/>
+			
+			<qitem id="3.4.3" type="radio" label="2" title="Não sabe" value="2"/>
+		
+			<event type="next">
+				<do action="disable_dialog_no_response" />
+				<do action="setnext" value="3.5"/>
+				<do action="setoptional" target="3.4.2" value="true"/>
+				
+				<do action="getday"   target="MOA006A" value="[MOA006]" config="no_date_correction"/>
+				<do action="getmonth" target="MOA006B" value="[MOA006]" config="no_date_correction"/>
+				<do action="getyear"  target="MOA006C" value="[MOA006]" config="no_date_correction"/>	
+				<if expression="(([MOA005] n.eq 1) and ([MOA006] eq '')) or ([MOA005] eq '')">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="Preencha corretamente a data de falecimento."/>
+					</true>					
+				</if>
+				
+				<!--
+				<if expression="([MOA006B] ne '') and (([MOA006A] eq '') or ([MOA006C] eq ''))">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="Preencha corretamente o dia e o ano"/>
+					</true>
+				</if> -->
+				
+				<if expression="[MOA006A] n.gt 31">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="Dia inválido! Preencha corretamente o dia de 01 a 31."/>
+					</true>
+				</if>
+					
+				<!-- INE: Retirada a critica 21/11/2025 -->
+				<!-- 
+				<if expression="([MOA005] n.eq 1) and ([MOA006A] eq '')">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="Se não soube o dia do nascimento, informar 00."/>
+					</true>
+				</if> -->
+				
+				<if expression="([MOA006B] n.lt 1) or ([MOA006B] n.gt 12)">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="Mês inválido! Preencha corretamente o mês de 01 a 12."/>
+					</true>
+				</if>
+				
+				<if expression="[MOA006C] n.gte 2027">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="O ano não pode ser superior a 2027"/>
+					</true>
+				</if>
+				
+				<!-- INE: Nova critica 21/11/2025 -->
+				<if expression="([MOA006A] eq '') and ([MOA006B] eq '')">
+					<true>
+						<if expression="([MOA006C] n.lte 2024) and ([MOA006C] n.gte 2027)">
+							<true>
+								<do action="setnext" value="3.4"/>
+								<dialog type="message" text="Se o mês e o dia não foi informado, o ano só pode ser: 2025 ou 2026."/>
+							</true>
+						</if>						
+					</true>
+				</if>
+				
+				<do action="getdatetime" target="[TEMP_DATA_ATUAL]" value="yyyyMMdd"/>
+				<do action="reverse_date" target="[TEMP_DATA_PREENCHIDA]" value="[MOA006]"/>
+				<do action="diff" target="[TEMP_DATA_DIFF]" variable="I" value="[TEMP_DATA_ATUAL],[TEMP_DATA_PREENCHIDA]"/>
+				<if expression="[TEMP_DATA_DIFF] n.lt 0">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="A data de falecimento não pode ser maior que a data atual."/>
+					</true>
+				</if>
+				
+				<!-- INE: Nova critica 21/11/2025 -->
+				<if expression="[TEMP_DATA_PREENCHIDA] n.lt [TEMP_DATA_REF_MIN]">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="A data de falecimento não pode anterior que a data de referência (mínima)."/>
+					</true>
+				</if>	
+
+				<if expression="[TEMP_DATA_PREENCHIDA] n.gt [TEMP_DATA_REF_MAX]">
+					<true>
+						<do action="setnext" value="3.4"/>
+						<dialog type="message" text="A data de falecimento não pode posterior que a data de referência (máxima)."/>
+					</true>
+				</if>	
+				
+			</event>			
+		</question>	
+		
+		<question label="MO-05" id="3.5" title=" [NOME_FALECIDO_MOR] faleceu por acidente, violencia, homicidio ou suicídio? (óbito de falecidos de qualquer idade)" var="MOA009" next="4">
+			<qitem id="3.5.1" type="radio" label="1" title="Sim" 	value="1" instruction="Fim do Questionário"/>
+			<qitem id="3.5.2" type="radio" label="2" title="Não"  	value="2" instruction="Se sexo feminino e idade entre 12 a 49 anos, siga para MO-06."/>
+			
+			<event type="next">
+				<do action="setnext" value="4.2"/>				
+				<if expression="([MOA001] n.eq 2) and ([IDADE_INDIVIDUO_EM_ANOS_MOR] gte 12)">
+					<true>
+						<do action="setnext" value="4"/>
+					</true>
+				</if>
+			</event>			
+		</question>
+		
+	</block>
+	<!-- **************************************************** -->
+	<!-- MORTALIDADE MATERNA   								  -->
+	<!-- **************************************************** -->
+	<block label="5" id="4" title="Questionário do Agregado Familiar - MORTALIDADE MATERNA" start="4.1">
+
+		<!-- **************************************************** -->
+		<!-- MORTALIDADE MATERNA   -->
+		<!-- **************************************************** -->
+		<question label="MO-06" id="4.1" title="Mortalidade Materna (Só para mulheres com a idade compreendida entre 12 e 49 anos)" var="MOC002" next="4.2">			
+			<event type="start">				
+				<if expression="([IDADE_INDIVIDUO_EM_ANOS_MOR] n.gte 12) and ([IDADE_INDIVIDUO_EM_ANOS_MOR] n.lte 49)">				
+					<false><do action="jump" target="4.2"/></false>
+				</if>				
+			</event>			
+			
+			<qitem id="4.1.0" type="text"  title="Faleceu numa das seguintes condições: (óbito de mulher de 12 a 49 anos)"/>
+			<qitem id="4.1.1" type="radio" label="1" title="Durante a gravidez" 							value="1"/>
+			<qitem id="4.1.2" type="radio" label="2" title="Durante o parto" 								value="2"/>
+			<qitem id="4.1.3" type="radio" label="3" title="45 dias apos o parto" 							value="3"/>
+			<qitem id="4.1.4" type="radio" label="4" title="Fora destas condições" 							value="4"/>
+			<qitem id="4.1.8" type="radio" label="8" title="Não sabe" 										value="8"/>
+		</question>	
+
+		<question label="MO-07" id="4.2" title="Fim deste questionário de mortalidade" next="">
+			<qitem id="4.2.1" type="text" title="Avance ou escolha Salvar e Sair no menu para finalizar"/>
+		</question>
+		
+	</block>
+</questionnaire>

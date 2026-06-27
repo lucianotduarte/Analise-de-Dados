@@ -1,0 +1,260 @@
+<questionnaire version="1.5.1" name="edificio" description="Questionário de Edifício - RGPH" start="1">
+	<dictionary section="ED">
+			
+		<!-- IDENTIFICACAO GERAL -->
+		<var id="COD_REGIAO" 		type="A"  	question="ID-02" 	description="Código da Região" 																	size="2" 	order="1"/>
+		<var id="COD_SETOR" 		type="A"  	question="ID-03" 	description="Código do Setor" 																	size="3" 	order="2"/>
+		<var id="MILIEU" 			type="A"  	question="ID-04" 	description="Milieu" 																			size="1" 	order="3"/>
+		<var id="COD_DR" 			type="A"  	question="ID-05" 	description="Código do DR" 																		size="7" 	order="4"/>
+		<var id="TYPE" 				type="A"  	question="ID-06" 	description="Type BTE" 																			size="1" 	order="5"/>
+		<var id="COD_LOC" 			type="A"  	question="ID-07" 	description="Código da Localidade" 																size="11" 	order="6"/>
+		<var id="EDA000" 			type="N" 	question="ID-01" 	description="id do edificio" 																	size="19" 	order="7"/>
+					
+		<!-- IDENTIFICACAO -->					
+		<var id="ED_NUMESTRU" 					type="A"  	question="ID-08" 	description="Número da estrutura associada ao edifício" 							size="3" 	order="8"/>
+		<var id="ED_COD_GEO_FIXO" 				type="A"  	question="ID-09" 	description="Código GEO original do edificio" 										size="19" 	order="9"/>
+		<var id="ED_COD_GEO_FIXO_CARTOGRAFIA" 	type="A"  	question="ID-09" 	description="Código GEO original do edificio na cartgrafia" 						size="19" 	order="10"/>
+		<var id="COD_ESTRUTURA" 				type="A"  	question="ID-10" 	description="Código da estrutura associada ao edifício" 							size="22" 	order="11"/>
+
+		<!-- COORDENADAS -->
+		<var id="EDXPT" 			type="A"  	question="CO-01" 	description="Coordenada X do ponto" 															size="20" order="20"/>
+		<var id="EDYPT" 			type="A"  	question="CO-02" 	description="Coordenada Y do ponto" 															size="20" order="21"/>
+		<var id="EDZPT" 			type="A"  	question="CO-03" 	description="Coordenada Z do ponto" 															size="20" order="22"/>
+		<var id="ED_PRECISAO_PT" 	type="A"  	question="CO-04" 	description="Precisão horizontal do ponto" 														size="20" order="23"/>
+		<var id="ED_NUMSAT_PT" 		type="A"  	question="CO-05" 	description="Número de satélites usados para obter a coordenada do ponto" 						size="5"  order="24"/>
+		<var id="ED_TIPO_PONTO" 	type="A" 	question="CO-06" 	description="Tipo de ponto do edifício, se já existente ou ponto novo" 							size="30" order="25"/>
+
+		<!-- QUESTIONÁRIO - INFORMAÇÕES GERAIS SOBRE PONTO, LOCALIDADE E ESTRUTURA DO EDIFICIO -->
+		<var id="EDA002"  			type="A" 	question="ED-01" 	description="Localidade" 																		size="1" 	order="40"/>
+		<var id="EDA002A"  			type="A" 	question="ED-01" 	description="Combo - Nome da Localidade" 														size="100" 	order="41"/>
+		<var id="EDA002B"  			type="A" 	question="ED-01" 	description="Outro Nome da Localidade" 															size="100" 	order="42"/>
+			
+		<!-- INE-NOV2025: Houve uma mudança na ordem das questões para atender a mesma estrutura da Cartigrafia -->
+		<var id="EDA001"  			type="N" 	question="ED-02" 	description="Este ponto de coordenada corresponde a uma Estrutura com quantos Edifícios?" 		size="1" 	order="43"/>
+				
+		<var id="EDA003" 			type="N" 	question="ED-03" 	description="Este Edifício é o Principal ou Anexo dentro da Estrutura?" 						size="1" 	order="44"/>
+		<var id="EDA003A" 			type="A" 	question="ED-03" 	description="Descrição do edificio principal" 													size="50" 	order="45"/>
+		<var id="EDA003B" 			type="A" 	question="ED-03" 	description="Nome do edificio anexo" 															size="100" 	order="46"/>
+
+		<!-- EDIFÍCIO: TIPO DA ESTRUTURA E CONSTRUÇÃO -->
+		<var id="EDA004"  			type="N" 	question="ED-04" 	description="Tipo da Estrutura" 																size="2" 	order="50"/>
+		<var id="EDA004A" 			type="A" 	question="ED-04" 	description="Outro - Tipo da Estrutura" 														size="100" 	order="51"/>
+		<var id="EDA005"  			type="N" 	question="ED-05" 	description="Estado de Contrução" 																size="1" 	order="52"/>
+		
+		<var id="OBSERVACAO"  		type="A"	size="1000" order="80"/>
+		
+	</dictionary>
+
+	<!-- **************************************************** -->
+	<block label="1" id="1" color="#CC3300" qcolor="#FFCC99" title="Questionário do Edifício - CARACTERÍSTICAS" start="1.1">
+		
+		<!-- INE: Foi solicitado em 04/11/2025 a mudanca na ordem da questão e isso ocorre 
+		depois do pós piloto realizado em Out/2025 -->
+		<question label="ED-01" id="1.1" title="Localidade" var="EDA002" next="1.2">
+			
+			<qitem id="1.1.1" type="radio" label="1" title="Nome da Localidade" 			value="1">
+				<event type="select">
+					<do action="show" target="1.1.2"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.1.2"/>
+				</event>
+			</qitem>
+			<qitem id="1.1.2" type="spinnersearch" var="EDA002A" file="localidades_temp" visible="no" optional="true"/>
+			
+			<qitem id="1.1.3" type="radio" label="2" title="Outro nome da Localidade"    	value="2">
+				<event type="select">
+					<do action="show" target="1.1.4"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.1.4"/>
+				</event>
+			</qitem>			
+			<qitem id="1.1.4" type="input" var="EDA002B" visible="no" optional="true"/>			
+					
+			<event type="next">		
+				<do action="setnext" value="1.2"/>
+				<do action="setoptional" target="1.1.2" value="true"/>
+				<do action="setoptional" target="1.1.4" value="true"/>
+				
+				<if expression="([EDA002] n.eq 1) AND ([EDA002A] eq '')">
+					<true>
+						<do action="setoptional" target="1.1.2" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Nome da Localidade'."/>
+						<do action="setnext" value="1.1"/>
+					</true>
+					<false>
+						<do action="setoptional" target="1.1.2" value="true"/>	
+					</false>
+				</if>
+				
+				<if expression="([EDA002] n.eq 2) AND ([EDA002B] eq '')">
+					<true>
+						<do action="setoptional" target="1.1.4" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro nome da Localidade'."/>
+						<do action="setnext" value="1.1"/>
+					</true>
+					<false>
+						<do action="setoptional" target="1.1.4" value="true"/>	
+					</false>					
+				</if>				
+			</event>
+		</question>	
+
+		<!-- INE: Foi solicitado em 04/11/2025 a mudanca na ordem da questão e isso ocorre 
+		depois do pós piloto realizado em Out/2025 -->
+		<question label="ED-02" id="1.2" title="Este ponto de coordenada corresponde a uma Estrutura com quantos Edifícios?" var="EDA001" next="1.3">
+			<qitem id="1.2.1" type="radio" label="1" title="Somente um Edifício (Estrutura Simples)" 								value="1" instruction="Vá para ED-04"/>
+			<qitem id="1.2.2" type="radio" label="2" title="Mais de um Edifício (Estrutura Múltipla)" 								value="2" instruction="Vá para ED-03"/>
+			<qitem id="1.2.3" type="radio" label="3" title="É um ponto sem estrutura (Campo de Futebol, ATM, Fonte etc)" 			value="3" instruction="FIM"/>
+			<qitem id="1.2.4" type="radio" label="4" title="É um ponto inválido (casa de banho, garagem, sepultura etc)" 			value="4" instruction="FIM"/>
+			
+			<event type="next">
+				<do action="setnext" value="1.3"/>	
+				<do action="setoptional" target="1.4.7" value="true"/>
+				<do action="hide_clear" target="1.4.7"/>
+				<if expression="[EDA001] n.eq 1">
+					<true>						
+						<do action="setnext" value="1.4"/>
+						<do action="hide_clear" target="1.4.7"/>
+						<if expression="[EDA004] n.eq 7">
+							<true>
+								<do action="set" target="[EDA004]" value=""></do>
+							</true>
+						</if>
+					</true>
+					<false>
+						<do action="setoptional" target="1.4.7" value="false"/>
+						<do action="show" target="1.4.7"/>
+					</false>
+				</if>
+				<if expression="([EDA001] n.eq 3) or ([EDA001] n.eq 4)">
+					<true>
+						<do action="setnext" value=""/>
+					</true>
+				</if>				
+			</event>			
+		</question>	
+				
+		<question label="ED-03" id="1.3" title="Este Edifício é o Principal ou Anexo dentro da Estrutura?" var="EDA003" next="1.4">
+			
+			<qitem id="1.3.1" type="radio" label="1" title="Edificio principal"  	value="1">
+				<event type="select">
+					<do action="show_clear" target="1.3.2"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.3.2"/>
+				</event>
+			</qitem>
+			<qitem id="1.3.2" type="input" label="Descrição do edificio principal" var="EDA003A" visible="no" optional="true"/>
+
+			<qitem id="1.3.3" type="radio" label="2" title="Edificio anexo"    		value="2">
+				<event type="select">
+					<do action="show" target="1.3.4"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.3.4"/>
+				</event>
+			</qitem>
+			<qitem id="1.3.4" type="combo2" label="Nome das Estruturas Principais" value="COD_ESTRUTURA,NOME_ESTRUTURA" prefix="[COD_SETOR],estrutura" var="EDA003B" visible="no" optional="true"/>
+			
+			<event type="next">
+				<do action="disable_dialog_no_response" />
+				<do action="setnext" value="1.4"/>
+				<do action="setoptional" target="1.3.2" value="true"/>
+				<do action="setoptional" target="1.3.4" value="true"/>
+				
+				<if expression="([EDA003] n.eq 1) AND ([EDA003A] eq '')">
+					<true>
+						<do action="setoptional" target="1.3.2" value="false"/>	
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Nome do edificio principal'."/>
+						<do action="setnext" value="1.3"/>
+					</true>
+					<false>
+						<do action="setoptional" target="1.3.2" value="true"/>	
+					</false>
+				</if>
+				
+				<if expression="([EDA003] n.eq 2) AND ([EDA003B] eq '')">
+					<true>
+						<do action="setoptional" target="1.3.4" value="false"/>		
+						<dialog type="message" text="Por favor, escolher a informação na combo."/>
+						<do action="setnext" value="1.3"/>
+					</true>
+					<false>
+						<do action="setoptional" target="1.3.4" value="true"/>	
+					</false>
+				</if>
+
+				<if expression="([EDA003] n.eq 1) AND ([EDA003A] ne '')">
+					<true>
+						<do action="concat" target="[COD_ESTRUTURA]" value="[EDA000],001"/>
+						<save text="Salvando..."/>
+						<do action="delete_subquest" target="[EDA000]" prefix="estrutura"/>
+						<do action="create_subquest" target="[EDA000]" value="1" prefix="estrutura" variable="COD_ESTRUTURA:[COD_ESTRUTURA];NOME_ESTRUTURA:[EDA003A];COD_REGIAO:[COD_REGIAO];COD_SETOR:[COD_SETOR];MILIEU:[MILIEU];COD_DR:[COD_DR];TYPE:[TYPE];COD_LOC:[COD_LOC]">
+							<cancel><do action="setnext" value="1.3"/></cancel>
+						</do>
+						<do action="setnext" value="1.4"/>
+					</true>
+				</if>
+
+			</event>
+		</question>
+
+		<question label="ED-04" id="1.4" title="Tipo da Estrutura" var="EDA004" next="1.5">
+			<qitem id="1.4.1" 	type="radio" label="1" 	title="Casa ordinária / comum" 							value="1"/>
+			<qitem id="1.4.2" 	type="radio" label="2" 	title="Edificio / Prédio" 								value="2"/>
+			<qitem id="1.4.3" 	type="radio" label="3" 	title="Vivenda Simples"  								value="3"/>
+			<qitem id="1.4.4" 	type="radio" label="4" 	title="Vivenda duplex"  								value="4"/>
+			<qitem id="1.4.5" 	type="radio" label="5" 	title="Casa geminada / casa em banda"  					value="5"/>
+			<qitem id="1.4.6" 	type="radio" label="6" 	title="Casa tradicional (natucasudo)"  					value="6"/>
+			<qitem id="1.4.7" 	type="radio" label="7" 	title="Concessão"  										value="7" visible="no" optional="true" instruction="Ocultar esta opção se ED-02 = 1"/>
+			<qitem id="1.4.8" 	type="radio" label="8" 	title="Cabana"  										value="8" instruction="Se ED-04 = 8, seguir para o questionário de Alojamento."/>
+			<qitem id="1.4.9" 	type="radio" label="9" 	title="Alojamento numa quina / ponta"  					value="9"/>
+			<qitem id="1.4.10" 	type="radio" label="99" title="Outro (especificar)"  							value="99">
+				<event type="select">
+					<do action="show" target="1.4.11"/>
+					<do action="setoptional" target="1.4.11" value="false"/>
+				</event>
+				<event type="unselect">
+					<do action="hide_clear" target="1.4.11"/>
+					<do action="setoptional" target="1.4.11" value="true"/>
+				</event>
+			</qitem>
+			<qitem id="1.4.11"  type="input" var="EDA004A" visible="no" optional="true"/>
+
+			<event type="next">
+				<do action="setnext" value="1.5"/>			
+				
+				<if expression="([EDA004] n.eq 99) and ([EDA004A] eq '')">
+					<true>
+						<do action="setnext" value="1.4"/>
+						<do action="setoptional" target="1.4.11" value="false"/>
+						<dialog type="message" text="Por favor, preencher a informação do campo 'Outro'."/>
+					</true>
+					<false>
+						<do action="setnext" value="1.5"/>
+						<do action="setoptional" target="1.4.11" value="true"/>
+					</false>
+				</if>
+								
+				<if expression="[EDA004] n.eq 8">
+					<true>
+						<do action="setnext" value=""/>
+					</true>
+				</if>
+			</event>
+
+		</question>
+
+		<question label="ED-05" id="1.5" title="Estado de Contrução" var="EDA005" next="">
+			<qitem id="1.5.1" type="radio" label="1" title="Edifício concluído" 	value="1"/>
+			<qitem id="1.5.2" type="radio" label="2" title="Em construção" 			value="2"/>
+			<qitem id="1.5.3" type="radio" label="3" title="Em ruínas" 				value="3"/>
+		
+			<instruction text="Seguir para o questionário de Alojamento."/>
+		</question>
+	</block>
+	<!-- **************************************************** -->
+
+</questionnaire>

@@ -1,0 +1,129 @@
+# ============================================================
+# Ambientes locais / IDE
+# ============================================================
+
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+.vs/
+.vscode/
+.idea/
+.agents/
+.codex/
+
+# ============================================================
+# Python / cache
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.ipynb_checkpoints/
+
+# ============================================================
+# Node / dependencias locais
+# ============================================================
+
+node_modules/
+
+# ============================================================
+# Dados brutos, bases locais e outputs gerados
+# ============================================================
+
+Input/
+Database/
+Outputs/
+Bases RGPH4 provis*/
+TOME_Analise_RGPH/
+
+output_*/
+data/
+dados/
+bases/
+
+*.rds
+*.RData
+*.parquet
+*.sav
+*.sqlite
+
+# CSVs geralmente sao dados/outputs. Liberar excecoes de referencia abaixo.
+*.csv
+
+# ============================================================
+# Pastas antigas ainda nao triadas
+# ============================================================
+
+/Document*/
+/Dicion*/
+/metadados/
+/archive/
+
+Scripts/.vs/
+Scripts/Scripts bkp/
+Scripts/Consolida*/
+
+# Scripts soltos na raiz de Scripts ainda contem historico e credenciais.
+Scripts/*.R
+Scripts/*.r
+Scripts/*.sql
+
+# ============================================================
+# Arquivos temporarios de Office e inventarios locais
+# ============================================================
+
+~$*
+*.tmp
+*.bak
+pastas.txt
+
+# ============================================================
+# Arquivos sensiveis
+# ============================================================
+
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+credentials.*
+config_local.*
+
+# ============================================================
+# Excecoes versionaveis
+# ============================================================
+
+!README.md
+!docs/
+!docs/**/*.md
+!docs/**/*.txt
+
+!referencias/
+!referencias/**/*.md
+!referencias/**/*.xml
+!referencias/**/*.xlsx
+!referencias/**/*.pdf
+!referencias/**/*.docx
+!referencias/**/*.txt
+!referencias/**/*.yaml
+!referencias/**/*.json
+!referencias/**/*.csv
+
+!Scripts/
+!Scripts/Scripts_apuração/
+!Scripts/Scripts_apuração/**/*.R
+!Scripts/Scripts_apuração/**/*.r
+!Scripts/Scripts_apuração/**/*.py
+!Scripts/Scripts_apuração/**/*.sql
+!Scripts/Scripts_apuração/**/*.Rproj
+!Scripts/sql/
+!Scripts/sql/**/*.sql
+.Rproj.user
+.httr-oauth
+.DS_Store
+.quarto
