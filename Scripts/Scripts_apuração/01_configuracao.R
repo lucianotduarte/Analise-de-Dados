@@ -22,7 +22,9 @@ data_hora_execucao <- Sys.time()
 
 # Identificador da execução: usado no nome dos arquivos
 id_execucao <- format(data_hora_execucao, "%Y%m%d_%H%M%S")
+ 
 
+# teste git
 
 # ------------------------------------------------------------
 # 2. Caminhos principais
